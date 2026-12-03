@@ -118,6 +118,7 @@ mark{background:#ffe08a;color:#111;border-radius:3px}
 @media(max-width:600px){.grid2,.grid3,.form{grid-template-columns:minmax(0,1fr)}.ring{width:200px;height:200px}.ring b{font-size:44px}.nav a{padding:8px 7px}table{font-size:13px}th,td{padding:6px 5px}.bars .r{grid-template-columns:90px minmax(0,1fr) 46px}}
 @media(prefers-reduced-motion:no-preference){.fill,.prog i{transition:width .4s}}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}.kt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kt .l{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.kt .v{font-size:22px;font-weight:800;margin:2px 0}.kt .s{font-size:12px;color:var(--mute)}a.klink{display:block;text-decoration:none;color:inherit}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}.tabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}tr.click{cursor:pointer}tr.click:hover td{background:var(--card)}.opt2{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-top:1px solid var(--line);cursor:pointer}fieldset{border:1px solid var(--line)}legend{padding:0 4px}textarea{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .pwa-toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--navy);color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
 .pwa-toast span{flex:1;min-width:180px}.pwa-toast .btn{background:#fff;color:var(--navy);min-height:38px;padding:6px 14px}
 .pwa-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
@@ -128,7 +129,7 @@ mark{background:#ffe08a;color:#111;border-radius:3px}
 <body>
 <header class="top">
   <a class="mark" href="#home" aria-label="Home"><i style="background:#24324F">C</i><i style="background:#5B7A99">L</i><i style="background:#5F6B3A">O</i><i style="background:#8A6446">U</i><i style="background:#6B7280">D</i><span>Academy</span></a>
-  <nav class="nav" id="nav"><a href="#home">Home</a><a href="#kpis">KPIs</a><a href="#path">My path</a><a href="#games">Games</a><a href="#products">Products</a><a href="#lib">Library</a><a href="#tools">Tools</a><a href="#team">Team</a></nav>
+  <nav class="nav" id="nav"><a href="#home">Home</a><a href="#kpis">KPIs</a><a href="#store">Store</a><a href="#path">My path</a><a href="#games">Games</a><a href="#products">Products</a><a href="#lib">Library</a><a href="#tools">Tools</a><a href="#team">Team</a></nav>
   <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search: refund, CIT, UPT, closing…" aria-label="Search"></form>
 </header>
 <main id="app"><p>Loading…</p></main>
@@ -139,7 +140,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbw_X4ieCbWq1-m3l0hgvzZqLH
 const DATA=window.__DATA;
 const D=DATA.academy, PRODUCTS=DATA.products;
 const BRANCHES=['District 5 (D5)','Mall of Egypt (MOE)','Mall of Arabia (MOA)','City Stars (CTS)','Park Mall','Mall of Tanta','Green Plaza (GP)','North Coast','Head Office'];
-const ROLES=[{id:'sa',name:'Sales Associate',c:'#24324F'},{id:'csh',name:'Cashier',c:'#5B7A99'},{id:'ss',name:'Senior Sales',c:'#5F6B3A'},{id:'asm',name:'Assistant Store Manager',c:'#8A6446'},{id:'sm',name:'Store Manager',c:'#6B7280'},{id:'cm',name:'Cluster Manager',c:'#111111'},{id:'am',name:'Area Manager',c:'#3d2f5a'},{id:'hor',name:'Head of Retail',c:'#0f1a33'},{id:'vm',name:'Visual Merchandiser',c:'#7a3e5a'},{id:'avm',name:'Area VM',c:'#5a2e44'},{id:'hvm',name:'Head of VM',c:'#3e1f2f'}];
+const ROLES=[{id:'sa',name:'Sales Associate',c:'#24324F'},{id:'csh',name:'Cashier',c:'#5B7A99'},{id:'ss',name:'Senior Sales',c:'#5F6B3A'},{id:'asm',name:'Assistant Store Manager',c:'#8A6446'},{id:'sm',name:'Store Manager',c:'#6B7280'},{id:'cm',name:'Cluster Manager',c:'#111111'},{id:'am',name:'Area Manager',c:'#3d2f5a'},{id:'hor',name:'Head of Retail',c:'#0f1a33'},{id:'vm',name:'Visual Merchandiser',c:'#7a3e5a'},{id:'avm',name:'Area VM',c:'#5a2e44'},{id:'hvm',name:'Head of VM',c:'#3e1f2f'},{id:'fin',name:'Finance',c:'#2f4f4f'},{id:'plan',name:'Planning & Merchandising',c:'#4a5d23'},{id:'hr',name:'HR',c:'#6b3e26'}];
 const BOOK={avm:'vmlead',hvm:'vmlead'};const bookOf=r=>BOOK[r]||r;
 const GAMES={
  fabric:{t:'Fabric match',d:'Fabric → what the customer feels',c:'#5F6B3A'},
@@ -154,7 +155,7 @@ const GAMES={
  approve:{t:'Who approves?',d:'The authority matrix',c:'#6B7280'},
  vm:{t:'VM eye',d:'Zones, colour, mannequins, guidelines',c:'#7a3e5a'},
  quiz:{t:'Role quick check',d:'Key facts of your role',c:'#111111'}};
-const ROLE_GAMES={sa:['fabric','product','customer','specben','objection','stock','sop','quiz'],csh:['product','specben','objection','kpi','cash','sop','approve','quiz'],ss:['fabric','product','customer','objection','stock','sop','approve','quiz'],asm:['objection','stock','kpi','cash','sop','approve','quiz'],sm:['product','objection','stock','kpi','cash','sop','approve','quiz'],cm:['objection','stock','kpi','cash','sop','approve','quiz'],am:['objection','stock','kpi','cash','sop','approve','vm','quiz'],hor:['kpi','stock','approve','sop','vm','quiz'],vm:['vm','fabric','product','specben','stock','sop','quiz'],avm:['vm','product','stock','sop','kpi','quiz'],hvm:['vm','product','kpi','sop','approve','quiz']};
+const ROLE_GAMES={sa:['fabric','product','customer','specben','objection','stock','sop','quiz'],csh:['product','specben','objection','kpi','cash','sop','approve','quiz'],ss:['fabric','product','customer','objection','stock','sop','approve','quiz'],asm:['objection','stock','kpi','cash','sop','approve','quiz'],sm:['product','objection','stock','kpi','cash','sop','approve','quiz'],cm:['objection','stock','kpi','cash','sop','approve','quiz'],am:['objection','stock','kpi','cash','sop','approve','vm','quiz'],hor:['kpi','stock','approve','sop','vm','quiz'],vm:['vm','fabric','product','specben','stock','sop','quiz'],avm:['vm','product','stock','sop','kpi','quiz'],hvm:['vm','product','kpi','sop','approve','quiz'],fin:['kpi','cash','approve','sop'],plan:['stock','product','kpi','sop'],hr:['sop','customer','approve','kpi']};
 const PASS=70;
 const QUIZ=DATA.quiz, STOCK=DATA.stock;
 const app=document.getElementById('app');
@@ -170,10 +171,10 @@ function rb(b){return b.map(x=>{if(x.t==='p')return `<p>${inl(x.x)}</p>`;if(x.t=
  if(x.t==='table'){const[h,...r]=x.rows;return `<div class="scroll"><table><thead><tr>${h.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${r.map(w=>`<tr>${h.map((_,i)=>`<td>${inl(w[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
  if(x.t==='box'){const t=[BT[x.k]||'',x.title].filter(Boolean).join(': ');return `<div class="box ${esc(x.k)}">${t?`<div class="bt">${esc(t)}</div>`:''}${rb(x.c)}</div>`}return ''}).join('')}
 /* ---------- required path ---------- */
-function roleSops(rid){if(['vm','avm','hvm'].includes(rid)){const keep=['24','32','33','34','35','37'];return doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t)&&keep.includes(t.slice(4,6)))}const b=doc(bookOf(rid));const sopCh=b.ch.find(c=>/SOPs you must master/.test(c.title));const all=doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t));
+function roleSops(rid){const HO={fin:['15','16','17','18','19','20','49','52'],plan:['22','23','24','25','26','29','31','32'],hr:['41','42','43','44','45','46','47','48']};if(HO[rid])return doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t)&&HO[rid].includes(t.slice(4,6)));if(['vm','avm','hvm'].includes(rid)){const keep=['24','32','33','34','35','37'];return doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t)&&keep.includes(t.slice(4,6)))}const b=doc(bookOf(rid));const sopCh=b.ch.find(c=>/SOPs you must master/.test(c.title));const all=doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t));
  if(['asm','sm','cm','am','hor'].includes(rid)||!sopCh)return all;const nums=(sopCh.txt.match(/\b\d{2}\b/g)||[]);return all.filter(([t])=>nums.includes(t.slice(4,6)))}
 function required(){if(!USER)return[];const r=USER.role;const out=[];doc('core').ch.forEach((c,i)=>out.push({k:`core-${i}`,t:c.title,g:'Core Book'}));
- const rb_=bookOf(r);doc(rb_).ch.forEach((c,i)=>out.push({k:`${rb_}-${i}`,t:c.title,g:'My Level Book'}));roleSops(r).forEach(([t,i])=>out.push({k:`sop-${i}`,t,g:'My SOPs'}));return out}
+ const rb_=bookOf(r);if(doc(rb_))doc(rb_).ch.forEach((c,i)=>out.push({k:`${rb_}-${i}`,t:c.title,g:'My Level Book'}));roleSops(r).forEach(([t,i])=>out.push({k:`sop-${i}`,t,g:'My SOPs'}));return out}
 function progress(){const req=required();const readN=req.filter(x=>READ.has(x.k)).length;const rp=req.length?Math.round(readN/req.length*100):0;
  const gs=USER?ROLE_GAMES[USER.role]:[];const gp=gs.length?Math.round(gs.reduce((s,g)=>s+(BEST[g]||0),0)/gs.length):0;const passed=gs.filter(g=>(BEST[g]||0)>=PASS).length;
  return{req:req.length,readN,rp,gp,gs:gs.length,passed,overall:Math.round(rp*0.6+gp*0.4)}}
@@ -216,7 +217,7 @@ const roleOf=id=>ROLES.find(r=>r.id===id)||ROLES[0];
 function ring(p){const r=54,C=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${p>=100?'#5F6B3A':'#24324F'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/></svg><div class="c"><div><b>${p}%</b><div class="note">overall</div></div></div></div>`}
 function bar(l,p,c){return `<div class="r"><span>${l}</span><div class="track"><div class="fill" style="width:${p}%;background:${c}"></div></div><b>${p}%</b></div>`}
 function home(){const p=progress(),R=roleOf(USER.role);const next=required().filter(x=>!READ.has(x.k)).slice(0,5);const gs=ROLE_GAMES[USER.role].filter(g=>(BEST[g]||0)<PASS).slice(0,3);
- app.innerHTML=`<h1>Hi ${esc(USER.name.split(' ')[0])}</h1><p class="lede">${esc(R.name)} · ${esc(USER.branch)} <span class="sync" id="sync"></span></p><div id="hk"></div>
+ app.innerHTML=`<h1>Hi ${esc(USER.name.split(' ')[0])}</h1><p class="lede">${esc(R.name)} · ${esc(USER.branch)} <span class="sync" id="sync"></span></p><div id="hk"></div><div id="hb"></div>
  <section class="hero">${ring(p.overall)}<div class="bars"><h2 style="margin-top:0">Your progress</h2>${bar('Reading',p.rp,'#24324F')}${bar('Games',p.gp,'#5F6B3A')}
  <p class="note">${p.readN} of ${p.req} required sections read · ${p.passed} of ${p.gs} games passed (≥${PASS}%). Overall = 60% reading + 40% games.</p>
  <p><a class="btn" href="#path">Continue my path</a> <a class="btn ghost" href="#games">Play a game</a></p></div></section>
@@ -227,6 +228,7 @@ function home(){const p=progress(),R=roleOf(USER.role);const next=required().fil
 function path(){const req=required();const groups=[...new Set(req.map(x=>x.g))];const p=progress();
  app.innerHTML=`<h1>My path</h1><p class="lede">Everything required for ${esc(roleOf(USER.role).name)}. Overall ${p.overall}%.</p>
  ${groups.map(g=>{const it=req.filter(x=>x.g===g);const n=it.filter(x=>READ.has(x.k)).length;return `<h2>${esc(g)} · ${Math.round(n/it.length*100)}%</h2>${it.map(x=>`<div class="row"><a href="#d-${x.k}">${esc(x.t)}</a><span class="${READ.has(x.k)?'done':'note'}">${READ.has(x.k)?'Read ✓':'Not read'}</span></div>`).join('')}`}).join('')}
+ <h2>Practical tasks and final exam</h2><div class="grid2"><a class="card" href="#tasks"><b>Practical tasks</b><span>${myTasks().length} tasks signed by your manager in the store</span></a><a class="card" href="#exam"><b>Final exam</b><span>Online. Unlocks at 80% overall</span></a></div>
  <h2>Games · ${p.gp}%</h2>${ROLE_GAMES[USER.role].map(g=>`<div class="row"><a href="#g-${g}">${esc(GAMES[g].t)}</a><span class="${(BEST[g]||0)>=PASS?'done':'note'}">${BEST[g]!=null?BEST[g]+'%':'Not played'}${(BEST[g]||0)>=PASS?' ✓':''}</span></div>`).join('')}`}
 function lib(){const groups=[['Everyone',['core','sop','forms','guide']],['Store Level Books',['sa','csh','ss','asm','sm','cm']],['Head Office Level Books',['am','hor','vm','vmlead']],['Trainers and leaders',['trainer']]];
  app.innerHTML=`<h1>Library</h1><p class="lede">All Academy books. Final exams and answer keys are not in the app.</p>${groups.map(([g,ids])=>`<h2>${g}</h2><div class="grid2">${ids.map(i=>{const d=doc(i);const n=d.ch.filter((c,j)=>READ.has(`${i}-${j}`)).length;return `<a class="card" href="#d-${i}-0"><b>${esc(d.title)}</b><span>${d.ch.length} sections · ${Math.round(n/d.ch.length*100)}% read</span></a>`}).join('')}</div>`).join('')}`}
@@ -265,7 +267,7 @@ function kpi(){const f=[['g','Gross sales (EGP)',125000],['dis','Discounts (EGP)
   const t=[];if(ach<90)t.push('Achievement below 90%: action plan with the SM; check deployment at peak hours (SOP-49).');if(upt<n.ut)t.push('UPT below target: cross-selling focus, complete looks, cashier add-on.');if(cv<20)t.push('Conversion under 20%: greet within 30 seconds, fitting-room owner at peak, size availability.');if(dp>4)t.push('Discount % above 4%: check manual discounts and promotions (SOP-20).');if(rp>4)t.push('Return % above 4%: fit advice and product feedback (SOP-26).');
   document.getElementById('kdo').innerHTML=t.length?`<ul>${t.map(x=>`<li>${inl(x)}</li>`).join('')}</ul>`:'<p>All on track.</p>'};document.getElementById('kf').oninput=calc;document.getElementById('kf').onsubmit=e=>e.preventDefault();calc()}
 function stock(){app.innerHTML=`<h1>Stock finder</h1><p class="lede">Physical place = Odoo location, always.</p><div class="scroll"><table><thead><tr><th>Situation</th><th>Odoo operation</th><th>From → To</th><th>Who</th><th>SOP</th></tr></thead><tbody>${STOCK.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-function team(){app.innerHTML=`<h1>Team progress</h1><p class="lede">Live from the Academy sheet for the branches you are responsible for. Branch percentages are averages of everyone who signed in.</p><div id="tm"><p>Loading…</p></div>`;
+function team(){app.innerHTML=`<h1>Team progress</h1>${["ss","asm","sm","cm","am","hor","avm","hvm","hr"].includes(USER.role)?`<p><a class="btn" href="#approvals">Approvals: tasks and exams</a>${["hr","hor","am","cm","sm"].includes(USER.role)?' <a class="btn ghost" href="#ready">Career readiness</a>':""}</p>`:""}<p class="lede">Live from the Academy sheet for the branches you are responsible for. Branch percentages are averages of everyone who signed in.</p><div id="tm"><p>Loading…</p></div>`;
  rpcCall('stats').then(s=>{if(s&&s.auth===false)return expire();const b=s.branches||[];const top=(s.top||[]).filter(x=>x.branch===USER.branch);
   document.getElementById('tm').innerHTML=`<div class="scroll"><table><thead><tr><th>Branch</th><th class="n">Signed in</th><th class="n">Expected</th><th class="n">Coverage</th><th class="n">Active 7 days</th><th class="n">Avg reading</th><th class="n">Avg games</th><th class="n">Avg overall</th><th class="n">Completed</th></tr></thead><tbody>${b.map(x=>`<tr><td>${esc(x.branch)}</td><td class="n">${+x.users}</td><td class="n">${+x.expected||''}</td><td class="n">${+x.coverage}%</td><td class="n">${+x.active7}</td><td class="n">${+x.read}%</td><td class="n">${+x.games}%</td><td class="n"><b>${+x.overall}%</b></td><td class="n">${+x.completed}</td></tr>`).join('')}</tbody></table></div>
   <h2>${esc(USER.branch)}: leaderboard</h2>${top.slice(0,15).map((x,i)=>`<div class="row"><span>${i+1}. ${esc(x.name)} <span class="note">${esc(roleOf(x.role).name)}</span></span><b>${+x.overall}%</b></div>`).join('')||'<p class="note">No one yet.</p>'}`}).catch(()=>{document.getElementById('tm').innerHTML='<p>Team progress needs the Academy connection (open the app from its link). Your own progress is on Home.</p>'})}
@@ -292,6 +294,132 @@ function kpis(){app.innerHTML=`<h1>KPIs</h1><p class="lede" id="ku">Loading…</
 function homeKpi(){const el=document.getElementById('hk');if(!el)return;getKpis().then(k=>{if(!k.ready||!document.getElementById('hk'))return;const B=Object.entries(k.branches);if(!B.length)return;
  let net=0,today=0,target=0;B.forEach(([,o])=>{net+=bas(o,o.mtd);today+=bas(o,o.today);target+=o.target});const ach=target?Math.round(net/target*100):null;
  document.getElementById('hk').innerHTML=`<a class="card klink" href="#kpis"><div class="kgrid">${tile(B.length>1?(k.all?'Company today':'My branches today'):'Today',money(today),'EGP net')}${tile('Month to date',money(net),ach!=null?ach+'% of target':'target not set')}</div><span class="note">All KPIs →</span></a>`}).catch(()=>{})}
+/* ---------- store operations (live from Odoo) ---------- */
+let OPS=null,OPS_B=null;
+function getOps(){return rpcCall('ops').then(o=>{if(o&&o.auth===false){expire();throw 'auth'}OPS=o;return o})}
+const OPS_TABS=[['floor','Floor alerts'],['transfers','Transfers'],['stock','Stock'],['finance','Finance']];
+const n0=x=>Math.round(Number(x)||0).toLocaleString('en-US');
+function picked(){return ls.get('ca-picked-'+new Date().toISOString().slice(0,10),{})}
+function storeView(tab){app.innerHTML=`<h1>Store</h1><p class="lede" id="su">Loading…</p><div id="sp"></div>`;
+ getOps().then(o=>{const su=document.getElementById('su');if(!su)return;
+  if(!o.ready){su.textContent='Store data appears here as soon as Odoo is connected to the Academy.';return}
+  const tabs=OPS_TABS.filter(([k])=>o.can[k]);if(!tabs.length){su.textContent='Your position has no store operations view. KPIs are on the KPIs page.';return}
+  if(!tab||!o.can[tab])tab=tabs[0][0];const B=Object.keys(o.stores);if(!B.length){su.textContent='No branch is linked to your profile yet. Ask HR to set your branch.';return}
+  if(!OPS_B||!o.stores[OPS_B])OPS_B=B.indexOf(USER.branch)>=0?USER.branch:B[0];
+  su.textContent='Live from Odoo · updated '+o.updated+' · refreshes every 30 minutes';
+  const s=o.stores[OPS_B];
+  let h=`<div class="tabs">${tabs.map(([k,t])=>`<a class="${k===tab?'on':''}" href="#store-${k}">${t}</a>`).join('')}</div>`;
+  if(B.length>1)h+=overview(o,tab)+`<p><label>Branch details <select id="sb">${B.map(b=>`<option${b===OPS_B?' selected':''}>${esc(b)}</option>`).join('')}</select></label></p>`;
+  h+=`<h2>${esc(OPS_B)}</h2>`+({floor:floorView,transfers:transView,stock:stockView,finance:finView}[tab])(s);
+  document.getElementById('sp').innerHTML=h;
+  const sb=document.getElementById('sb');if(sb)sb.onchange=()=>{OPS_B=sb.value;storeView(tab)};
+  document.querySelectorAll('[data-b]').forEach(r=>r.onclick=()=>{OPS_B=r.getAttribute('data-b');storeView(tab)});
+  document.querySelectorAll('input[data-pk]').forEach(c=>c.onchange=()=>{const p=picked();p[c.getAttribute('data-pk')]=c.checked;ls.set('ca-picked-'+new Date().toISOString().slice(0,10),p)})})
+ .catch(e=>{const su=document.getElementById('su');if(su&&e!=='auth')su.textContent='Store data needs an internet connection.'})}
+function overview(o,tab){const B=Object.entries(o.stores);const cols={floor:[['Gaps on floor',s=>s.floorCount],['Sold without transfer',s=>s.negFloor]],
+ transfers:[['Open in-store transfers',s=>s.draftCount],['Oldest (days)',s=>s.draftOldest],['CIT open',s=>s.citCount],['Oldest CIT (days)',s=>s.citOldest]],
+ stock:[['Units in store',s=>n0(s.onHand)],['Weeks of cover',s=>s.cover==null?'–':s.cover],['Sell-through 28 days',s=>s.sellThrough==null?'–':s.sellThrough+'%'],['Size breaks',s=>(s.sizeBreaks||[]).length]],
+ finance:[['Cash difference EGP',s=>n0(s.cashDiffSum)],['Sessions',s=>s.cashSessions],['Free items EGP',s=>n0((s.disc||{}).freeValue)],['Other discounts EGP',s=>n0((s.disc||{}).otherValue)]]}[tab];
+ return `<h2>All my branches</h2><div class="scroll"><table><thead><tr><th>Branch</th>${cols.map(c=>`<th class="n">${c[0]}</th>`).join('')}</tr></thead><tbody>${B.map(([b,s])=>`<tr data-b="${esc(b)}" class="click"><td>${esc(b)}</td>${cols.map(c=>`<td class="n">${c[1](s)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Tap a branch to see its details.</p>`}
+function floorView(s){const p=picked();
+ return `<div class="kgrid">${tile('Gaps on the floor',s.floorCount,'best-seller sizes at 0 on the floor, waiting in the Stock-Room',s.floorCount?'#8A6446':'#5F6B3A')}${tile('Sold without transfer',s.negFloor,'items negative on the floor in Odoo',s.negFloor?'#8A6446':'#5F6B3A')}</div>
+ <div class="box odoo"><div class="bt">What to do</div><p>Bring these sizes out of the Stock-Room, then record one Internal Transfer Stock-Room → Shop-Floor in Odoo and <b>validate</b> it (SOP-24). The list clears itself within 30 minutes of the transfer. Tick items as you pick them; ticks are only on this phone.</p></div>
+ ${(s.floor||[]).length?`<div class="scroll"><table><thead><tr><th></th><th>#</th><th>Product</th><th>Colour</th><th>Size</th><th class="n">In Stock-Room</th></tr></thead><tbody>${s.floor.map(f=>{const k=f.t+'|'+f.c+'|'+f.s;return `<tr><td><input type="checkbox" data-pk="${esc(k)}" ${p[k]?'checked':''} aria-label="Picked"></td><td>${f.r}</td><td>${esc(f.t)}</td><td>${esc(f.c)}</td><td><b>${esc(f.s)}</b></td><td class="n">${n0(f.room)}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="done">No gaps: every best-seller size in the Stock-Room is also on the floor ✓</p>'}
+ ${s.negFloor?`<div class="box warn"><div class="bt">Odoo discipline</div><p>${s.negFloor} best-seller items are below zero on the Shop-Floor in Odoo. That means pieces were sold from the floor without a Stock-Room → Shop-Floor transfer. Check Draft transfers on the Transfers tab.</p></div>`:''}`}
+function transView(s){
+ return `<div class="kgrid">${tile('Open in-store transfers',s.draftCount,'oldest '+s.draftOldest+' days',s.draftCount?'#8A6446':'#5F6B3A')}${tile('Store / warehouse CIT open',s.citCount,'oldest '+s.citOldest+' days',s.citCount?'#8A6446':'#5F6B3A')}</div>
+ <div class="box odoo"><div class="bt">Rule</div><p>A transfer that is not validated means the stock has <b>not moved</b> in Odoo, so the POS, counts and replenishment are wrong. Validate or cancel every transfer the same day (SOP-24, SOP-25). Receive CITs the day they arrive.</p></div>
+ <h3>In-store transfers not validated</h3>${(s.drafts||[]).length?`<div class="scroll"><table><thead><tr><th>Reference</th><th>From</th><th>To</th><th>Status</th><th class="n">Days open</th></tr></thead><tbody>${s.drafts.map(d=>`<tr><td>${esc(d.n)}</td><td>${esc(d.from)}</td><td>${esc(d.to)}</td><td>${esc(d.s)}</td><td class="n"><b>${d.d}</b></td></tr>`).join('')}</tbody></table></div>${s.draftCount>s.drafts.length?`<p class="note">Showing the oldest ${s.drafts.length} of ${s.draftCount}.</p>`:''}`:'<p class="done">None ✓</p>'}
+ <h3>CIT transfers in progress</h3>${(s.cits||[]).length?`<div class="scroll"><table><thead><tr><th>Reference</th><th>Direction</th><th>Other side</th><th class="n">Days open</th></tr></thead><tbody>${s.cits.map(c=>`<tr><td>${esc(c.n)}</td><td>${c.dir==='in'?'Coming in':'Going out'}</td><td>${esc(c.other||'')}</td><td class="n"><b>${c.d}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="done">None ✓</p>'}`}
+function stockView(s){
+ return `<div class="kgrid">${tile('Units in store',n0(s.onHand),'Shop-Floor + Stock-Room')}${tile('Weeks of cover',s.cover==null?'–':s.cover,'at the last 28 days sales rate')}${tile('Sell-through',s.sellThrough==null?'–':s.sellThrough+'%','units sold in 28 days vs stock')}${tile('Sold in 28 days',n0(s.sold28),'units')}</div>
+ <h3>Size breaks on best-sellers</h3><p class="note">A core size (S, M, L) is missing in the store while other sizes are there. Ask Planning for a transfer (SOP-31).</p>
+ ${(s.sizeBreaks||[]).length?`<div class="scroll"><table><thead><tr><th>#</th><th>Product</th><th>Colour</th><th>Missing</th><th>In store</th></tr></thead><tbody>${s.sizeBreaks.map(b=>`<tr><td>${b.r}</td><td>${esc(b.t)}</td><td>${esc(b.c)}</td><td><b>${esc(b.miss.join(', '))}</b></td><td>${esc(b.have.join(', '))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="done">No size breaks on the top best-sellers ✓</p>'}
+ <h3>Best-sellers that are not selling here</h3><p class="note">Top company best-sellers with 5+ units in this store and no sale in 28 days: check VM position, sizes on the floor and staff knowledge, or ask Planning to move them.</p>
+ ${(s.slow||[]).length?(s.slow.map(x=>`<div class="row"><span>#${x.r} ${esc(x.t)}</span><b>${n0(x.stock)} units</b></div>`).join('')):'<p class="done">None ✓</p>'}`}
+function finView(s){const pm=s.payMix||{},tot=Object.values(pm).reduce((a,b)=>a+b,0)||1,d=s.disc||{};
+ return `<div class="kgrid">${tile('Cash differences',n0(s.cashDiffSum)+' EGP',(s.cashDiff||[]).length+' of '+s.cashSessions+' sessions this month',(s.cashDiff||[]).length?'#8A6446':'#5F6B3A')}${tile('Free items given',n0(d.freeValue)+' EGP',n0(d.freeUnits)+' units at 100% (promotions)')}${tile('Other discounts',n0(d.otherValue)+' EGP',n0(d.otherLines)+' lines this month')}</div>
+ <h3>Payment mix this month</h3>${Object.entries(pm).sort((a,b)=>b[1]-a[1]).map(([k,v])=>bar(esc(k),Math.round(v/tot*100),'#24324F')).join('')||'<p class="note">No payments yet this month.</p>'}
+ <h3>Sessions with a cash difference</h3><p class="note">Target: every POS session closes at 0 (SOP-15, SOP-17). Every difference is explained, signed and reported the same day.</p>
+ ${(s.cashDiff||[]).length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Register</th><th>Session</th><th class="n">Difference EGP</th></tr></thead><tbody>${s.cashDiff.map(c=>`<tr><td>${esc(c.day)}</td><td>${esc(c.reg)}</td><td>${esc(c.n)}</td><td class="n"><b>${n0(c.diff)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="done">All sessions closed at 0 this month ✓</p>'}`}
+
+/* ---------- home: daily briefing and learning linked to KPIs ---------- */
+function homeBrief(){const el=document.getElementById('hb');if(!el)return;
+ Promise.all([getKpis().catch(()=>null),getOps().catch(()=>null)]).then(([k,o])=>{const el2=document.getElementById('hb');if(!el2)return;let h='';
+  const b=USER.branch,kb=k&&k.ready&&k.branches[b],ob=o&&o.ready&&o.stores[b];
+  if(kb||ob){h+=`<h2>Today at ${esc(b)}</h2><div class="kgrid">`;
+   if(kb){h+=tile('Today so far',money(bas(kb,kb.today)),kb.dailyTarget?'target '+money(kb.dailyTarget):'no target set');h+=tile('Yesterday',money(bas(kb,kb.yday)),kb.dailyTarget?Math.round(bas(kb,kb.yday)/kb.dailyTarget*100)+'% of daily target':'')}
+   if(ob&&ob.floorCount!=null)h+=`<a class="kt klink" href="#store-floor"><div class="l">Floor gaps</div><div class="v" style="color:${ob.floorCount?'#8A6446':'#5F6B3A'}">${ob.floorCount}</div><div class="s">sizes to bring out →</div></a>`;
+   if(ob&&ob.draftCount!=null)h+=`<a class="kt klink" href="#store-transfers"><div class="l">Open transfers</div><div class="v" style="color:${ob.draftCount?'#8A6446':'#5F6B3A'}">${ob.draftCount}</div><div class="s">validate in Odoo →</div></a>`;
+   h+='</div>';
+   if(o&&o.promos&&o.promos.length)h+=`<p><b>Promotions running:</b> ${o.promos.map(esc).join(' · ')}</p>`;
+   if(ob&&ob.topYday&&ob.topYday.length)h+=`<p><b>Best-sellers yesterday:</b> ${ob.topYday.map(x=>esc(x.n)+' ('+x.q+')').join(' · ')}</p>`}
+  const tips=[];
+  if(kb){const m=kcalc(kb.mtd);if(kb.uptPlan&&m.tickets>20&&m.upt<kb.uptPlan)tips.push([`Store UPT is ${m.upt.toFixed(2)} vs plan ${kb.uptPlan}. Practise add-on selling and complete looks.`,[['Advanced selling techniques','#d-core-9'],['Objection game','#g-objection'],['Product game','#g-product']]]);
+   if(m.retPct>4)tips.push([`Returns are ${m.retPct.toFixed(1)}% of sales this month. Check fit advice and product care before the sale.`,[['Product care','#d-core-13'],['Exchanges and refunds',idx['SOP-10']?'#'+idx['SOP-10']:'#lib']]])}
+  if(ob&&ob.floorCount>30)tips.push([`${ob.floorCount} best-seller sizes are missing on the floor. Every missing size is a lost sale.`,[['Floor replenishment',idx['SOP-24']?'#'+idx['SOP-24']:'#lib'],['How stock moves in Odoo','#d-core-7']]]);
+  if(ob&&ob.draftCount>10)tips.push([`${ob.draftCount} transfers are not validated in Odoo.`,[['Floor replenishment',idx['SOP-24']?'#'+idx['SOP-24']:'#lib'],['Stock route game','#g-stock']]]);
+  if(tips.length)h+=`<h2>Recommended for your store this week</h2>${tips.map(([t,l])=>`<div class="box tip"><p>${esc(t)}</p><p>${l.map(([a,u])=>`<a href="${u}">${esc(a)}</a>`).join(' · ')}</p></div>`).join('')}`;
+  el2.innerHTML=h})}
+
+/* ---------- practical tasks with manager sign-off ---------- */
+function myTasks(){return (DATA.tasks||{})[USER.role]||[]}
+function tasksView(){const T=myTasks();app.innerHTML=`<h1>Practical tasks</h1><p class="lede">Do each task in the store, then ask your manager to sign it here. Signed tasks count towards your career readiness.</p><div id="tl"><p>Loading…</p></div>`;
+ if(!T.length){document.getElementById('tl').innerHTML='<p>No practical tasks are set for your position.</p>';return}
+ rpcCall('taskMine').then(r=>{if(r.auth===false)return expire();const st=r.tasks||{};const done=T.filter(t=>st['T'+t.n]==='Approved').length;
+  document.getElementById('tl').innerHTML=`<p><b>${done} of ${T.length}</b> signed by your manager.</p>${T.map(t=>{const s=st['T'+t.n];return `<div class="card" style="margin:10px 0"><b>${t.n}. ${esc(t.task)}</b><p class="note">Standard: ${esc(t.std)}</p>${s==='Approved'?'<span class="done">Signed ✓</span>':s==='Requested'?'<span class="note">Waiting for your manager</span>':`<button class="btn ghost" data-t="${t.n}">${s==='Not yet'?'Ask again':'Ask my manager to sign'}</button>${s==='Not yet'?' <span class="note">Your manager said not yet: practise and ask again.</span>':''}`}</div>`}).join('')}`;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=T.find(x=>x.n==b.getAttribute('data-t'));b.disabled=true;rpcCall('taskRequest',{key:'T'+t.n,title:t.task}).then(()=>tasksView())})})
+ .catch(()=>{document.getElementById('tl').innerHTML='<p>Practical tasks need an internet connection.</p>'})}
+function approvals(){app.innerHTML=`<h1>Approvals</h1><p class="lede">Practical tasks to sign and final exams to mark for your team.</p><div id="ap"><p>Loading…</p></div>`;
+ Promise.all([rpcCall('taskQueue'),rpcCall('examQueue')]).then(([t,e])=>{if(t.auth===false||e.auth===false)return expire();const T=t.items||[],E=e.items||[];
+  document.getElementById('ap').innerHTML=`<h2>Final exams to mark · ${E.length}</h2>${E.map(x=>`<div class="row"><a href="#mark-${esc(x.id)}">${esc(x.name)} · ${esc(x.position)}</a><span class="note">${esc(x.branch)} · Part A ${x.partA}/${x.aMarks}${x.late?' · late':''}</span></div>`).join('')||'<p class="note">None.</p>'}
+  <h2>Practical tasks to sign · ${T.length}</h2>${T.map(x=>`<div class="card" style="margin:10px 0"><b>${esc(x.name)}</b> <span class="note">${esc(x.position)} · ${esc(x.branch)}</span><p>${esc(x.task)}</p><button class="btn" data-ok="${x.row}">Sign: done to standard</button> <button class="btn ghost" data-no="${x.row}">Not yet</button></div>`).join('')||'<p class="note">None.</p>'}`;
+  const go=(row,ok)=>rpcCall('taskDecide',{row,ok}).then(()=>approvals());
+  document.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{b.disabled=true;go(+b.getAttribute('data-ok'),true)});
+  document.querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>{b.disabled=true;go(+b.getAttribute('data-no'),false)})})
+ .catch(()=>{document.getElementById('ap').innerHTML='<p>Approvals need an internet connection.</p>'})}
+function readinessView(){app.innerHTML=`<h1>Career readiness</h1><p class="lede">Ready = 100% of the path, final exam passed and at least 80% of practical tasks signed.</p><div id="rd"><p>Loading…</p></div>`;
+ rpcCall('readiness').then(r=>{if(r.auth===false)return expire();if(!r.ok){document.getElementById('rd').innerHTML=`<p>${esc(r.msg||'Not available.')}</p>`;return}
+  document.getElementById('rd').innerHTML=`<div class="scroll"><table><thead><tr><th>Name</th><th>Position</th><th>Branch</th><th class="n">Path</th><th>Final exam</th><th class="n">Tasks</th><th>Ready</th></tr></thead><tbody>${r.people.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.position)}</td><td>${esc(p.branch)}</td><td class="n">${p.overall}%</td><td>${esc(p.exam)}</td><td class="n">${esc(p.tasks)}</td><td>${p.ready?'<b class="done">Ready ✓</b>':''}</td></tr>`).join('')}</tbody></table></div>`})
+ .catch(()=>{document.getElementById('rd').innerHTML='<p>Needs an internet connection.</p>'})}
+
+/* ---------- final exam online ---------- */
+let EXAM=null,EXT=null;
+function examView(){clearInterval(EXT);app.innerHTML=`<h1>Final exam</h1><div id="ex"><p>Loading…</p></div>`;
+ rpcCall('examStatus').then(st=>{if(st.auth===false)return expire();EXAM=st;renderExam()}).catch(()=>{document.getElementById('ex').innerHTML='<p>The exam needs an internet connection.</p>'})}
+function renderExam(){const st=EXAM,el=document.getElementById('ex');if(!el)return;
+ if(!st.available){el.innerHTML=`<p>${esc(st.msg)}</p>`;return}
+ if(st.open)return paperView(st.open);
+ el.innerHTML=`<h2>${esc(st.title)}</h2><p><b>Part A</b> multiple choice, marked straight away. <b>Part B</b> written answers, marked by your examiner. <b>Part C</b> practical observation in the store by your examiner. Pass: 75/100 and at least 20/30 in Part C. You have ${st.minutes} minutes for Parts A and B.</p>
+ ${st.history.length?`<h3>My attempts</h3>${st.history.map(h=>`<div class="row"><span>${esc(h.started)} · ${esc(h.status||'')}</span><b>${h.result?esc(h.result)+' · '+h.total+'/100':h.partA!==''?'Part A '+h.partA:''}</b></div>`).join('')}`:''}
+ ${st.can?`<p><button class="btn" id="exs">Start the final exam</button></p><p class="note">Start only when you have ${st.minutes} quiet minutes. The timer keeps running if you close the app.</p>`:`<div class="box warn"><p>${esc(st.why)}</p></div>`}`;
+ const b=document.getElementById('exs');if(b)b.onclick=()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to start: the timer starts now';return}b.disabled=true;rpcCall('examStart').then(r=>{if(r.ok===false){el.innerHTML=`<div class="box warn"><p>${esc(r.msg)}</p></div>`;return}EXAM=r;renderExam()})}}
+function paperView(o){const el=document.getElementById('ex'),P=o.paper,key='ca-exam-'+o.id,sv=ls.get(key,{a:{},b:{}});
+ el.innerHTML=`<div class="box warn"><p><b>Time left: <span id="tm"></span></b> · answers are saved on this phone as you go.</p></div><h2>Part A · ${P.aMarks} marks</h2>
+ ${P.A.map(q=>`<fieldset class="card" style="margin:10px 0"><legend><b>Q${q.n}.</b> ${esc(q.q)}</legend>${q.opts.map(op=>`<label class="opt2"><input type="radio" name="q${q.n}" value="${op.id}" ${sv.a[q.n]===op.id?'checked':''}> ${esc(op.t)}</label>`).join('')}</fieldset>`).join('')}
+ <h2>Part B · ${P.bMarks} marks</h2>${P.B.map(q=>`<label class="card" style="display:block;margin:10px 0"><b>Q${q.n}.</b> (${q.marks} marks) ${esc(q.q)}<textarea data-b="${q.n}" rows="6" style="width:100%;margin-top:8px">${esc(sv.b[q.n]||'')}</textarea></label>`).join('')}
+ <p><button class="btn" id="exsub">Submit my exam</button></p><p class="note" id="exm"></p>`;
+ const save=()=>{const a={},b={};P.A.forEach(q=>{const c=el.querySelector(`input[name="q${q.n}"]:checked`);if(c)a[q.n]=c.value});el.querySelectorAll('textarea[data-b]').forEach(t=>b[t.getAttribute('data-b')]=t.value);ls.set(key,{a,b});return{a,b}};
+ el.addEventListener('change',save);el.addEventListener('input',save);
+ const end=o.started+P.minutes*60000;let sent=false;
+ const submit=()=>{if(sent)return;sent=true;clearInterval(EXT);const v=save();const m=document.getElementById('exm');if(m)m.textContent='Sending…';
+  rpcCall('examSubmit',{id:o.id,answers:v.a,written:v.b}).then(r=>{if(r.ok){try{localStorage.removeItem(key)}catch(e){}track('exam',o.id,P.title,null,'Part A '+r.partA+'/'+r.aMarks);el.innerHTML=`<div class="box tip"><p>${esc(r.msg)}</p></div><p><a class="btn" href="#home">Back home</a></p>`}else{sent=false;if(m)m.textContent=r.msg||'Could not submit.'}})
+  .catch(()=>{sent=false;if(m)m.textContent='No connection: your answers are saved, try again when online.'})};
+ const tick=()=>{const left=Math.max(0,end-Date.now()),t=document.getElementById('tm');if(!t){clearInterval(EXT);return}t.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<=0)submit()};
+ tick();EXT=setInterval(tick,1000);
+ const sb=document.getElementById('exsub');sb.onclick=()=>{const v=save(),miss=P.A.length-Object.keys(v.a).length;if(sb.dataset.sure!=='1'){sb.dataset.sure='1';sb.textContent=miss?`${miss} questions unanswered. Tap again to submit`:'Tap again to submit';return}submit()}}
+function markView(id){app.innerHTML=`<h1>Mark final exam</h1><div id="mk"><p>Loading…</p></div>`;
+ rpcCall('examQueue').then(q=>{if(q.auth===false)return expire();const x=(q.items||[]).find(i=>i.id===id);const el=document.getElementById('mk');if(!x){el.innerHTML='<p>This exam is already marked or not in your team.</p><p><a href="#approvals">Back to approvals</a></p>';return}
+  el.innerHTML=`<p><b>${esc(x.name)}</b> · ${esc(x.position)} · ${esc(x.branch)} · submitted ${esc(x.submitted)}${x.late?' · <b>late</b>':''}</p><div class="kgrid">${tile('Part A',x.partA+'/'+x.aMarks,'marked automatically')}</div>
+  <h2>Part B: written answers</h2>${x.B.map(b=>`<div class="card" style="margin:10px 0"><p><b>Q${b.n}.</b> ${esc(b.q)}</p><div class="box"><div class="bt">Candidate answer</div><p>${esc(b.answer||'(no answer)')}</p></div><div class="box tip"><div class="bt">Model answer and marks</div><p>${esc(b.model)}</p></div><label>Marks (0–${b.marks}) <input type="number" min="0" max="${b.marks}" step="1" data-bm="${b.n}" style="width:90px"></label></div>`).join('')}
+  <h2>${esc(x.C.title)}</h2><p class="note">${esc(x.C.intro)} 0 = not done, 1 = partly, 2 = to standard, 3 = role model.</p>
+  <div class="scroll"><table><thead><tr><th>Area</th><th>What to observe</th><th>Score</th></tr></thead><tbody>${x.C.items.map((c,i)=>`<tr><td>${esc(c.area)}</td><td>${esc(c.what)}</td><td><select data-cm="${i}"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option></select></td></tr>`).join('')}</tbody></table></div>
+  <p><button class="btn" id="mks">Save result</button></p><p id="mkm" class="note"></p>`;
+  document.getElementById('mks').onclick=()=>{const b={},c=[];let miss=0;document.querySelectorAll('[data-bm]').forEach(i=>{if(i.value==='')miss++;b[i.getAttribute('data-bm')]=+i.value||0});document.querySelectorAll('[data-cm]').forEach(s=>{if(s.value==='')miss++;c[+s.getAttribute('data-cm')]=+s.value||0});
+   const m=document.getElementById('mkm');if(miss){m.textContent='Please give a mark for every Part B question and every Part C area.';return}
+   rpcCall('examMark',{id,b,c}).then(r=>{if(r.ok)el.innerHTML=`<div class="box tip"><p><b>${esc(r.result)}</b> · total ${r.total}/100 (Part B ${r.partB}, Part C ${r.partC}). Saved to the Exams sheet for HR.</p></div><p><a class="btn" href="#approvals">Back to approvals</a></p>`;else m.textContent=r.msg||'Could not save.'})}})
+ .catch(()=>{document.getElementById('mk').innerHTML='<p>Needs an internet connection.</p>'})}
+
 /* ---------- games ---------- */
 const rnd=n=>Math.floor(Math.random()*n);const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};const pick=(a,n)=>shuffle(a).slice(0,n);
 function mcq(q,correct,wrongs,why){const opts=shuffle([correct,...pick([...new Set(wrongs.filter(w=>w!==correct))],3)]);return{q,opts,ans:opts.indexOf(correct),why}}
@@ -346,8 +474,8 @@ function endG(){const pct=Math.round(G.ok/G.qs.length*100),sec=Math.round((Date.
  document.getElementById('again').onclick=()=>play(G.id)}
 /* ---------- router ---------- */
 function route(){if(!USER){login();return}const h=location.hash.slice(1)||'home';let m;clearInterval(readTimer);
- document.querySelectorAll('#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='lib'&&h.startsWith('d-'))||(t==='games'&&h.startsWith('g-'))||(t==='tools'&&['kpi','stock','directory'].includes(h)))});
- if(h==='home'){home();homeKpi()}else if(h==='kpis')kpis();else if(h==='path')path();else if(h==='lib')lib();else if(h==='games')games();else if(h==='products')products();else if(h==='tools')tools();else if(h==='kpi')kpi();else if(h==='stock')stock();else if(h==='team')team();else if(h==='directory')directory();else if(h==='me')me();
+ document.querySelectorAll('#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='lib'&&h.startsWith('d-'))||(t==='games'&&h.startsWith('g-'))||(t==='tools'&&['kpi','stock','directory'].includes(h))||(t==='store'&&h.startsWith('store-'))||(t==='team'&&['approvals','ready'].includes(h)||t==='team'&&h.startsWith('mark-'))||(t==='path'&&['tasks','exam'].includes(h)))});
+ if(h==='home'){home();homeKpi();homeBrief()}else if(h==='kpis')kpis();else if(h==='store')storeView();else if(m=h.match(/^store-(\w+)$/))storeView(m[1]);else if(h==='exam')examView();else if(m=h.match(/^mark-([\w-]+)$/))markView(m[1]);else if(h==='tasks')tasksView();else if(h==='approvals')approvals();else if(h==='ready')readinessView();else if(h==='path')path();else if(h==='lib')lib();else if(h==='games')games();else if(h==='products')products();else if(h==='tools')tools();else if(h==='kpi')kpi();else if(h==='stock')stock();else if(h==='team')team();else if(h==='directory')directory();else if(h==='me')me();
  else if(m=h.match(/^g-(\w+)$/))play(m[1]);else if(m=h.match(/^d-(\w+)-(\d+)$/))reader(m[1],+m[2]);else if(h==='search')search(document.getElementById('q').value);else home();
  if(!h.startsWith('d-'))window.scrollTo(0,0)}
 document.getElementById('nav').insertAdjacentHTML('beforeend','<a href="#me">Me</a>');
