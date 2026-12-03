@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24324F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CLOUD Academy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<title>CLOUD Retail Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning app for store teams: calm, practical, motivating
+   IDEA the CLOUD five-letter mark as a pocket handbook with a progress ring
+   PICTURE the personal progress ring + role path on home; games as cards with % badges
+   COLOUR white ground, ink #111, navy #24324F lead, slate/olive/brown/grey for roles and states
+   TYPE Manrope 800 titles, Manrope text
+   LAYOUT top bar + search; home = ring left, next steps right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#111111,#eceef2);--mute:light-dark(#5b6270,#a3aab6);--line:light-dark(#e3e5ea,#262c37);--card:light-dark(#f4f5f7,#171b23);--navy:#24324F;--slate:#5B7A99;--olive:#5F6B3A;--brown:#8A6446;--grey:#6B7280;--lead:light-dark(#24324F,#9fb3d9);--okbg:light-dark(#e3efdc,#22301a);--nobg:light-dark(#f5e2da,#3a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,Arial,sans-serif;overflow-x:clip}
+a{color:var(--lead)}
+button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px max(16px,3vw);flex-wrap:wrap}
+.mark{display:flex;gap:3px;align-items:center;text-decoration:none;color:var(--ink);font-weight:800}
+.mark i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.mark span{margin-left:8px}
+.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.nav a.on{background:var(--card)}
+.search{flex:1 1 200px;display:flex}
+input,select{font:16px Manrope,Arial,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:22px max(16px,3vw) 70px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 10px;text-wrap:balance}
+h2{font-size:21px;line-height:1.25;margin:26px 0 10px}
+h3{font-size:18px;margin:18px 0 6px;color:var(--olive)}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 18px}
+.note{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;border:0;cursor:pointer;font-weight:700}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.hero{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border-radius:18px;padding:22px}
+.ring{position:relative;width:240px;height:240px;margin:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:54px;line-height:1}
+.bars .r{display:grid;grid-template-columns:120px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.track{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:99px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card b{display:block}
+.card span{font-size:14px;color:var(--mute)}
+.game{position:relative;padding:18px;border-radius:16px;color:#fff;text-decoration:none;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.game b{font-size:19px}
+.game small{font-size:14px;opacity:.9}
+.pct{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:#111;border-radius:99px;padding:3px 10px;font-weight:800;font-size:13px}
+.done{color:var(--olive);font-weight:800}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row a{text-decoration:none;color:var(--ink);font-weight:600}
+.reader{display:grid;grid-template-columns:270px minmax(0,1fr);gap:30px;align-items:start}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;border-right:1px solid var(--line);padding-right:10px}
+.toc a{display:block;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
+.toc a.on{background:var(--card);font-weight:700}
+.toc .pt{font-size:13px;color:var(--mute);margin:12px 8px 2px;font-weight:700}
+.tocsel{display:none;margin-bottom:12px}
+.doc{max-width:820px}
+.doc p,.doc li{max-width:72ch}
+.crumb{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left}
+th,td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--card)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--card);border:1px solid var(--line)}
+.box>.bt{font-weight:800;font-size:14px;margin-bottom:6px}
+.box.warn .bt{color:var(--brown)}.box.odoo .bt{color:var(--lead)}.box.game .bt{color:var(--olive)}.box.tip .bt{color:var(--slate)}.box.review .bt{color:#8a6a00}
+.readbar{margin-top:26px;padding:16px;border-radius:14px;background:var(--card);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.q{border:1px solid var(--line);border-radius:16px;padding:18px;max-width:760px}
+.q h2{margin-top:0}
+.opt{display:block;width:100%;text-align:left;min-height:48px;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--slate)}
+.opt.ok{background:var(--okbg);border-color:var(--olive)}
+.opt.no{background:var(--nobg);border-color:var(--brown)}
+.prog{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin:10px 0 18px;max-width:760px}
+.prog i{display:block;height:100%;background:var(--olive)}
+.big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1}
+.prod{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.prod .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;color:#fff;margin-bottom:6px}
+.prod p{margin:6px 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip{padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.form label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:4px}
+.login{max-width:520px;margin:4vh auto;background:var(--card);border-radius:18px;padding:24px}
+.login .form{grid-template-columns:minmax(0,1fr)}
+.kpi{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--line)}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.kpi b{font-size:clamp(22px,3vw,30px);white-space:nowrap}
+.kpi.main{grid-column:1/-1;background:var(--navy);color:#fff;border:0}
+.hit{padding:12px 0;border-bottom:1px solid var(--line)}
+.hit p{margin:4px 0 0;color:var(--mute);font-size:14px}
+mark{background:#ffe08a;color:#111;border-radius:3px}
+.sync{font-size:12px;color:var(--mute)}
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.toc{display:none}.tocsel{display:block}.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid2,.grid3,.form{grid-template-columns:minmax(0,1fr)}.ring{width:200px;height:200px}.ring b{font-size:44px}.nav a{padding:8px 7px}table{font-size:13px}th,td{padding:6px 5px}.bars .r{grid-template-columns:90px minmax(0,1fr) 46px}}
+@media(prefers-reduced-motion:no-preference){.fill,.prog i{transition:width .4s}}
+.pwa-toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--navy);color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
+.pwa-toast span{flex:1;min-width:180px}.pwa-toast .btn{background:#fff;color:var(--navy);min-height:38px;padding:6px 14px}
+.pwa-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
+@media (display-mode: standalone){.top{padding-top:max(10px,env(safe-area-inset-top))}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#home" aria-label="Home"><i style="background:#24324F">C</i><i style="background:#5B7A99">L</i><i style="background:#5F6B3A">O</i><i style="background:#8A6446">U</i><i style="background:#6B7280">D</i><span>Academy</span></a>
+  <nav class="nav" id="nav"><a href="#home">Home</a><a href="#path">My path</a><a href="#games">Games</a><a href="#products">Products</a><a href="#lib">Library</a><a href="#tools">Tools</a><a href="#team">Team</a></nav>
+  <form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search: refund, CIT, UPT, closing…" aria-label="Search"></form>
+</header>
+<main id="app"><p>Loading…</p></main>
+<script>
+window.onerror=function(m,u,l){var a=document.getElementById("app");if(a)a.textContent="Error: "+m+" (line "+l+")";};
+window.__START=function(){
+const API_URL='https://script.google.com/macros/s/AKfycbw_X4ieCbWq1-m3l0hgvzZqLHwu57-REfBQRkrqk4Cntj14dvU7m24fhor7VoXuROo/exec';
+const DATA=window.__DATA;
+const D=DATA.academy, PRODUCTS=DATA.products;
+const BRANCHES=['District 5 (D5)','Mall of Egypt (MOE)','Mall of Arabia (MOA)','City Stars (CTS)','Park Mall','Mall of Tanta','Green Plaza (GP)','North Coast','Head Office'];
+const ROLES=[{id:'sa',name:'Sales Associate',c:'#24324F'},{id:'csh',name:'Cashier',c:'#5B7A99'},{id:'ss',name:'Senior Sales',c:'#5F6B3A'},{id:'asm',name:'Assistant Store Manager',c:'#8A6446'},{id:'sm',name:'Store Manager',c:'#6B7280'},{id:'cm',name:'Cluster Manager',c:'#111111'},{id:'am',name:'Area Manager',c:'#3d2f5a'},{id:'hor',name:'Head of Retail',c:'#0f1a33'},{id:'vm',name:'Visual Merchandiser',c:'#7a3e5a'},{id:'avm',name:'Area VM',c:'#5a2e44'},{id:'hvm',name:'Head of VM',c:'#3e1f2f'}];
+const BOOK={avm:'vmlead',hvm:'vmlead'};const bookOf=r=>BOOK[r]||r;
+const GAMES={
+ fabric:{t:'Fabric match',d:'Fabric → what the customer feels',c:'#5F6B3A'},
+ product:{t:'Product pro',d:'Our real best-sellers: line, sizes, looks',c:'#24324F'},
+ customer:{t:'Customer detective',d:'Read the signs, name the type',c:'#5B7A99'},
+ specben:{t:'Feature or benefit?',d:'Sell the feeling, not the spec',c:'#8A6446'},
+ objection:{t:'Objection pro',d:'Pick the best answer',c:'#6B7280'},
+ stock:{t:'Stock route',d:'Which Odoo operation?',c:'#24324F'},
+ kpi:{t:'KPI sprint',d:'UPT, ATV, AUV, conversion',c:'#5F6B3A'},
+ cash:{t:'Cash count',d:'Count the drawer, find the difference',c:'#8A6446'},
+ sop:{t:'SOP steps',d:'What comes next?',c:'#5B7A99'},
+ approve:{t:'Who approves?',d:'The authority matrix',c:'#6B7280'},
+ vm:{t:'VM eye',d:'Zones, colour, mannequins, guidelines',c:'#7a3e5a'},
+ quiz:{t:'Role quick check',d:'Key facts of your role',c:'#111111'}};
+const ROLE_GAMES={sa:['fabric','product','customer','specben','objection','stock','sop','quiz'],csh:['product','specben','objection','kpi','cash','sop','approve','quiz'],ss:['fabric','product','customer','objection','stock','sop','approve','quiz'],asm:['objection','stock','kpi','cash','sop','approve','quiz'],sm:['product','objection','stock','kpi','cash','sop','approve','quiz'],cm:['objection','stock','kpi','cash','sop','approve','quiz'],am:['objection','stock','kpi','cash','sop','approve','vm','quiz'],hor:['kpi','stock','approve','sop','vm','quiz'],vm:['vm','fabric','product','specben','stock','sop','quiz'],avm:['vm','product','stock','sop','kpi','quiz'],hvm:['vm','product','kpi','sop','approve','quiz']};
+const PASS=70;
+const QUIZ=DATA.quiz, STOCK=DATA.stock;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const doc=id=>D.docs.find(d=>d.id===id);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let USER=ls.get('ca-user',null), READ=new Set(ls.get('ca-read',[])), BEST=ls.get('ca-best',{}), QUEUE=ls.get('ca-queue',[]);
+const idx={};D.docs.forEach(d=>d.ch.forEach((c,i)=>{const m=c.title.match(/^(SOP-\d{2}|F-\d{2})\b/);if(m)idx[m[1]]=`d-${d.id}-${i}`}));
+function inl(s){let h=esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');h=h.replace(/\b(SOP-\d{2}|F-\d{2})\b/g,m=>idx[m]?`<a href="#${idx[m]}">${m}</a>`:m);return h.replace(/&lt;br&gt;/g,'<br>')}
+const BT={tip:'Tip',warn:'Important',game:'Game / activity',odoo:'In Odoo',task:'In-store task',soft:'Soft skill link',kpi:'KPI link',review:'To confirm',note:''};
+function rb(b){return b.map(x=>{if(x.t==='p')return `<p>${inl(x.x)}</p>`;if(x.t==='h2')return `<h2>${inl(x.x)}</h2>`;if(x.t==='h3')return `<h3>${inl(x.x)}</h3>`;
+ if(x.t==='ul')return `<ul>${x.items.map(i=>`<li>${inl(i)}</li>`).join('')}</ul>`;if(x.t==='ol')return `<ol>${x.items.map(i=>`<li>${inl(i)}</li>`).join('')}</ol>`;
+ if(x.t==='table'){const[h,...r]=x.rows;return `<div class="scroll"><table><thead><tr>${h.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${r.map(w=>`<tr>${h.map((_,i)=>`<td>${inl(w[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+ if(x.t==='box'){const t=[BT[x.k]||'',x.title].filter(Boolean).join(': ');return `<div class="box ${esc(x.k)}">${t?`<div class="bt">${esc(t)}</div>`:''}${rb(x.c)}</div>`}return ''}).join('')}
+/* ---------- required path ---------- */
+function roleSops(rid){if(['vm','avm','hvm'].includes(rid)){const keep=['24','32','33','34','35','37'];return doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t)&&keep.includes(t.slice(4,6)))}const b=doc(bookOf(rid));const sopCh=b.ch.find(c=>/SOPs you must master/.test(c.title));const all=doc('sop').ch.map((c,i)=>[c.title,i]).filter(([t])=>/^SOP-\d{2}/.test(t));
+ if(['asm','sm','cm','am','hor'].includes(rid)||!sopCh)return all;const nums=(sopCh.txt.match(/\b\d{2}\b/g)||[]);return all.filter(([t])=>nums.includes(t.slice(4,6)))}
+function required(){if(!USER)return[];const r=USER.role;const out=[];doc('core').ch.forEach((c,i)=>out.push({k:`core-${i}`,t:c.title,g:'Core Book'}));
+ const rb_=bookOf(r);doc(rb_).ch.forEach((c,i)=>out.push({k:`${rb_}-${i}`,t:c.title,g:'My Level Book'}));roleSops(r).forEach(([t,i])=>out.push({k:`sop-${i}`,t,g:'My SOPs'}));return out}
+function progress(){const req=required();const readN=req.filter(x=>READ.has(x.k)).length;const rp=req.length?Math.round(readN/req.length*100):0;
+ const gs=USER?ROLE_GAMES[USER.role]:[];const gp=gs.length?Math.round(gs.reduce((s,g)=>s+(BEST[g]||0),0)/gs.length):0;const passed=gs.filter(g=>(BEST[g]||0)>=PASS).length;
+ return{req:req.length,readN,rp,gp,gs:gs.length,passed,overall:Math.round(rp*0.6+gp*0.4)}}
+/* ---------- sync ---------- */
+function track(type,item,title,score,detail){if(!USER)return;const p=progress();
+ QUEUE.push({ts:new Date().toISOString(),code:USER.code,name:USER.name,branch:USER.branch,role:USER.role,type,item,title,score:score??'',detail:detail??'',readPct:p.rp,gamePct:p.gp,overall:p.overall,readCount:p.readN,required:p.req,gamesPassed:p.passed,gamesTotal:p.gs,read:[...READ],best:BEST});ls.set('ca-queue',QUEUE);flush()}
+let flushing=false;function setSync(t){const e=document.getElementById('sync');if(e)e.textContent=t}
+function flush(){if(flushing||!QUEUE.length)return;const batch=QUEUE.slice(0,20);
+ const done=()=>{QUEUE=QUEUE.slice(batch.length);ls.set('ca-queue',QUEUE);flushing=false;setSync('Saved ✓');if(QUEUE.length)flush()};
+ const fail=()=>{flushing=false;setSync('Offline: will save later')};
+ if(window.google&&google.script&&google.script.run){flushing=true;google.script.run.withSuccessHandler(done).withFailureHandler(fail).api(JSON.stringify(batch));return}
+ if(API_URL.startsWith('https:')){flushing=true;fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(batch)}).then(done).catch(fail);return}
+ setSync('Not connected to the Academy sheet')}
+function serverGet(action,params){return new Promise((res,rej)=>{if(window.google&&google.script&&google.script.run){google.script.run.withSuccessHandler(r=>res(JSON.parse(r))).withFailureHandler(rej).get(action,JSON.stringify(params||{}));return}
+ if(!API_URL.startsWith('https:'))return rej('no api');const u=API_URL+'?action='+encodeURIComponent(action)+'&p='+encodeURIComponent(JSON.stringify(params||{}));fetch(u).then(r=>r.json()).then(res).catch(rej)})}
+/* ---------- login ---------- */
+function login(){app.innerHTML=`<div class="login"><h1>Welcome to the CLOUD Academy</h1><p class="lede">Sign in once on this phone. Your reading and game scores are saved for you and your branch.</p>
+<form class="form" id="lf"><label for="l_name">Full name<input id="l_name" required autocomplete="name"></label><label for="l_code">Employee code<input id="l_code" required inputmode="numeric"></label>
+<label for="l_branch">Branch<select id="l_branch" required>${BRANCHES.map(b=>`<option>${esc(b)}</option>`).join('')}</select></label>
+<label for="l_role">Position<select id="l_role">${ROLES.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select></label>
+<button class="btn" type="submit">Start</button></form><p class="note">Use your real name and HR employee code: your manager sees your progress by branch.</p></div>`;
+ document.getElementById('lf').onsubmit=e=>{e.preventDefault();const g=id=>document.getElementById(id).value.trim();if(!g('l_name')||!g('l_code'))return;
+  USER={name:g('l_name'),code:g('l_code'),branch:g('l_branch'),role:g('l_role')};ls.set('ca-user',USER);
+  serverGet('user',{code:USER.code}).then(r=>{if(r&&r.read){r.read.forEach(k=>READ.add(k));ls.set('ca-read',[...READ])}if(r&&r.best){for(const k in r.best)BEST[k]=Math.max(BEST[k]||0,r.best[k]);ls.set('ca-best',BEST)}route()}).catch(()=>{});
+  track('login','','',null,'');location.hash='home';route()}}
+/* ---------- views ---------- */
+const roleOf=id=>ROLES.find(r=>r.id===id)||ROLES[0];
+function ring(p){const r=54,C=2*Math.PI*r;return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${p>=100?'#5F6B3A':'#24324F'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}"/></svg><div class="c"><div><b>${p}%</b><div class="note">overall</div></div></div></div>`}
+function bar(l,p,c){return `<div class="r"><span>${l}</span><div class="track"><div class="fill" style="width:${p}%;background:${c}"></div></div><b>${p}%</b></div>`}
+function home(){const p=progress(),R=roleOf(USER.role);const next=required().filter(x=>!READ.has(x.k)).slice(0,5);const gs=ROLE_GAMES[USER.role].filter(g=>(BEST[g]||0)<PASS).slice(0,3);
+ app.innerHTML=`<h1>Hi ${esc(USER.name.split(' ')[0])}</h1><p class="lede">${esc(R.name)} · ${esc(USER.branch)} <span class="sync" id="sync"></span></p>
+ <section class="hero">${ring(p.overall)}<div class="bars"><h2 style="margin-top:0">Your progress</h2>${bar('Reading',p.rp,'#24324F')}${bar('Games',p.gp,'#5F6B3A')}
+ <p class="note">${p.readN} of ${p.req} required sections read · ${p.passed} of ${p.gs} games passed (≥${PASS}%). Overall = 60% reading + 40% games.</p>
+ <p><a class="btn" href="#path">Continue my path</a> <a class="btn ghost" href="#games">Play a game</a></p></div></section>
+ <div class="grid2"><div><h2>Read next</h2>${next.map(x=>`<div class="row"><a href="#d-${x.k}">${esc(x.t)}</a><span class="note">${esc(x.g)}</span></div>`).join('')||'<p class="done">All required reading done ✓</p>'}</div>
+ <div><h2>Games to pass</h2>${gs.map(g=>`<div class="row"><a href="#g-${g}">${esc(GAMES[g].t)}</a><span class="note">best ${BEST[g]||0}%</span></div>`).join('')||'<p class="done">All your games passed ✓</p>'}</div></div>
+ ${ANN.length?`<h2>News from Retail</h2>${ANN.slice(0,5).map(a=>`<div class="box tip"><div class="bt">${esc(a.date||'')} · ${esc(a.title)}</div><p>${esc(a.message||'')}</p></div>`).join('')}`:''}
+ <h2>Quick tools</h2><div class="grid3"><a class="card" href="#products"><b>Best-sellers</b><span>Our top 39 products: FAB, sizes, looks</span></a><a class="card" href="#kpi"><b>KPI calculator</b><span>From the 8 DSR inputs</span></a><a class="card" href="#stock"><b>Stock finder</b><span>Which Odoo operation</span></a><a class="card" href="#directory"><b>Who to call</b><span>Head-office contacts by topic</span></a></div>`;flush();loadContent()}
+function path(){const req=required();const groups=[...new Set(req.map(x=>x.g))];const p=progress();
+ app.innerHTML=`<h1>My path</h1><p class="lede">Everything required for ${esc(roleOf(USER.role).name)}. Overall ${p.overall}%.</p>
+ ${groups.map(g=>{const it=req.filter(x=>x.g===g);const n=it.filter(x=>READ.has(x.k)).length;return `<h2>${esc(g)} · ${Math.round(n/it.length*100)}%</h2>${it.map(x=>`<div class="row"><a href="#d-${x.k}">${esc(x.t)}</a><span class="${READ.has(x.k)?'done':'note'}">${READ.has(x.k)?'Read ✓':'Not read'}</span></div>`).join('')}`}).join('')}
+ <h2>Games · ${p.gp}%</h2>${ROLE_GAMES[USER.role].map(g=>`<div class="row"><a href="#g-${g}">${esc(GAMES[g].t)}</a><span class="${(BEST[g]||0)>=PASS?'done':'note'}">${BEST[g]!=null?BEST[g]+'%':'Not played'}${(BEST[g]||0)>=PASS?' ✓':''}</span></div>`).join('')}`}
+function lib(){const groups=[['Everyone',['core','sop','forms','guide']],['Store Level Books',['sa','csh','ss','asm','sm','cm']],['Head Office Level Books',['am','hor','vm','vmlead']],['Trainers and leaders',['trainer']]];
+ app.innerHTML=`<h1>Library</h1><p class="lede">All Academy books. Final exams and answer keys are not in the app.</p>${groups.map(([g,ids])=>`<h2>${g}</h2><div class="grid2">${ids.map(i=>{const d=doc(i);const n=d.ch.filter((c,j)=>READ.has(`${i}-${j}`)).length;return `<a class="card" href="#d-${i}-0"><b>${esc(d.title)}</b><span>${d.ch.length} sections · ${Math.round(n/d.ch.length*100)}% read</span></a>`}).join('')}</div>`).join('')}`}
+let readTimer=null;
+function reader(id,n){const d=doc(id);if(!d){home();return}n=Math.min(Math.max(0,n),d.ch.length-1);const c=d.ch[n];const key=`${id}-${n}`;let lp=null;
+ const toc=d.ch.map((x,i)=>{let p='';if(x.part&&x.part!==lp){lp=x.part;p=`<div class="pt">${esc(x.part)}</div>`}return p+`<a href="#d-${id}-${i}" class="${i===n?'on':''}">${READ.has(`${id}-${i}`)?'✓ ':''}${esc(x.title)}</a>`}).join('');
+ const isRead=READ.has(key);
+ app.innerHTML=`<p class="crumb"><a href="#lib">Library</a> / ${esc(d.title)}</p><div class="reader"><nav class="toc">${toc}</nav><div>
+ <select class="tocsel" id="tocsel" aria-label="Go to section">${d.ch.map((x,i)=>`<option value="${i}" ${i===n?'selected':''}>${READ.has(`${id}-${i}`)?'✓ ':''}${esc(x.title)}</option>`).join('')}</select>
+ <article class="doc">${c.part?`<p class="crumb">${esc(c.part)}</p>`:''}<h1>${esc(c.title)}</h1>${rb(c.b)}
+ <div class="readbar"><span id="rmsg">${isRead?'<span class="done">You read this ✓</span>':'Read the section, then confirm.'}</span>${isRead?'':'<button class="btn" id="rbtn" disabled>I read this (<span id="rs">20</span>s)</button>'}</div>
+ <div class="pager">${n>0?`<a class="btn ghost" href="#d-${id}-${n-1}">← Previous</a>`:'<span></span>'}${n<d.ch.length-1?`<a class="btn ghost" href="#d-${id}-${n+1}">Next →</a>`:''}</div></article></div></div>`;
+ document.getElementById('tocsel').onchange=e=>{location.hash=`d-${id}-${e.target.value}`};
+ clearInterval(readTimer);const b=document.getElementById('rbtn');
+ if(b){let s=20;readTimer=setInterval(()=>{s--;const el=document.getElementById('rs');if(el)el.textContent=s;if(s<=0){clearInterval(readTimer);b.disabled=false;b.textContent='I read this ✓'}},1000);
+  b.onclick=()=>{READ.add(key);ls.set('ca-read',[...READ]);track('read',key,c.title,null,d.title);document.getElementById('rmsg').innerHTML='<span class="done">Saved ✓</span>';b.remove();if(n<d.ch.length-1)setTimeout(()=>{if(location.hash===`#d-${id}-${n}`)location.hash=`d-${id}-${n+1}`},700)}}
+ window.scrollTo(0,0)}
+function search(q){q=q.trim();const w=q.toLowerCase().split(/\s+/).filter(Boolean);const res=[];
+ D.docs.forEach(d=>d.ch.forEach((c,i)=>{const T=(c.title+' '+c.txt).toLowerCase();if(!w.every(x=>T.includes(x)))return;const s=w.reduce((a,x)=>a+(c.title.toLowerCase().includes(x)?10:0)+(T.split(x).length-1),0);const p=T.indexOf(w[0]);res.push({d,c,i,s,snip:(c.title+' '+c.txt).slice(Math.max(0,p-60),p+140)})}));
+ PRODUCTS.forEach(pr=>{const T=Object.values(pr).join(' ').toLowerCase();if(w.every(x=>T.includes(x)))res.push({prod:pr,s:20})});
+ res.sort((a,b)=>b.s-a.s);const hl=s=>{let h=esc(s);w.forEach(x=>{h=h.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return h};
+ app.innerHTML=`<h1>Search: ${esc(q)}</h1><p class="lede">${res.length} results</p>${res.slice(0,60).map(r=>r.prod?`<div class="hit"><a href="#products">${esc(r.prod.name)}</a> <span class="note">· Product</span><p>${esc(r.prod.feat)}</p></div>`:`<div class="hit"><a href="#d-${r.d.id}-${r.i}">${esc(r.c.title)}</a> <span class="note">· ${esc(r.d.title)}</span><p>…${hl(r.snip)}…</p></div>`).join('')||'<p>No results. Try one word.</p>'}`}
+let PF='ALL';
+function products(){const lines=['ALL',...new Set(PRODUCTS.map(p=>p.line))];const col={BASIC:'#24324F',SPRING:'#5B7A99',MOVE:'#5F6B3A',DENIM:'#8A6446',KNIT:'#6B7280',OLYMPIA:'#111111',SLEEP:'#5B7A99',WINTER:'#8A6446'};
+ const list=PRODUCTS.filter(p=>PF==='ALL'||p.line===PF);
+ app.innerHTML=`<h1>Our best-sellers</h1><p class="lede">Best-sellers ranked by units sold in all stores. Updated by Retail in the Academy content sheet; list prices can change with promotions.</p>
+ <div class="chips">${lines.map(l=>`<button class="chip ${l===PF?'on':''}" data-l="${esc(l)}">${esc(l)}</button>`).join('')}</div>
+ <div class="grid3">${list.map(p=>`<div class="prod"><span class="tag" style="background:${col[p.line]||'#24324F'}">#${p.rank} · ${esc(p.line)}</span><h3 style="margin:4px 0;color:var(--ink)">${esc(p.name)}</h3>
+ <p><b>Feature:</b> ${esc(p.feat)}</p><p><b>Benefit:</b> ${esc(p.ben)}</p><p><b>Complete the look:</b> ${esc(p.looks)}</p><p class="note">${esc(p.sizes)} · ${esc(p.colors)} · list ${p.price.toLocaleString('en-US')} EGP</p></div>`).join('')}</div>`;
+ app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{PF=b.dataset.l;products()})}
+function tools(){app.innerHTML=`<h1>Tools</h1><div class="grid3"><a class="card" href="#kpi"><b>KPI calculator</b><span>Net, achievement, UPT, ATV, AUV, conversion, discount %, return %</span></a><a class="card" href="#stock"><b>Stock finder</b><span>Situation → Odoo operation → who</span></a><a class="card" href="#d-forms-0"><b>Forms</b><span>28 store forms and checklists</span></a><a class="card" href="#directory"><b>Who to call</b><span>Head-office contacts</span></a></div>`}
+function kpi(){const f=[['g','Gross sales (EGP)',125000],['dis','Discounts (EGP)',6000],['ret','Returns amount (EGP)',4000],['qty','Qty sold',380],['tk','Tickets',130],['vis','Visitors',720],['tg','Target (EGP)',120000],['ut','UPT target',3]];const v=ls.get('ca-kpi',{});
+ app.innerHTML=`<h1>KPI calculator</h1><p class="lede">Type the day's numbers from Odoo and the footfall counter. Example numbers filled in.</p><div class="grid2"><form class="form" id="kf">${f.map(([k,l,d])=>`<label for="k_${k}">${l}<input id="k_${k}" inputmode="decimal" value="${esc(v[k]??d)}"></label>`).join('')}</form><div class="grid2" id="kres"></div></div><h2>What to do</h2><div id="kdo"></div>`;
+ const calc=()=>{const n={};f.forEach(([k])=>n[k]=parseFloat(document.getElementById('k_'+k).value)||0);ls.set('ca-kpi',n);const net=n.g-n.dis-n.ret,upt=n.tk?n.qty/n.tk:0,atv=n.tk?net/n.tk:0,auv=n.qty?net/n.qty:0,cv=n.vis?n.tk/n.vis*100:0,dp=n.g?n.dis/n.g*100:0,rp=n.g?n.ret/n.g*100:0,ach=n.tg?net/n.tg*100:0;const fm=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+  document.getElementById('kres').innerHTML=[['Net sales',fm(net)+' EGP','main'],['Achievement',fm(ach,1)+'%'],['UPT',fm(upt,2)],['ATV',fm(atv)+' EGP'],['AUV',fm(auv)+' EGP'],['Conversion',fm(cv,1)+'%'],['Discount %',fm(dp,1)+'%'],['Return %',fm(rp,1)+'%']].map(([a,b,c])=>`<div class="kpi ${c||''}"><small>${a}</small><b>${b}</b></div>`).join('');
+  const t=[];if(ach<90)t.push('Achievement below 90%: action plan with the SM; check deployment at peak hours (SOP-49).');if(upt<n.ut)t.push('UPT below target: cross-selling focus, complete looks, cashier add-on.');if(cv<20)t.push('Conversion under 20%: greet within 30 seconds, fitting-room owner at peak, size availability.');if(dp>4)t.push('Discount % above 4%: check manual discounts and promotions (SOP-20).');if(rp>4)t.push('Return % above 4%: fit advice and product feedback (SOP-26).');
+  document.getElementById('kdo').innerHTML=t.length?`<ul>${t.map(x=>`<li>${inl(x)}</li>`).join('')}</ul>`:'<p>All on track.</p>'};document.getElementById('kf').oninput=calc;document.getElementById('kf').onsubmit=e=>e.preventDefault();calc()}
+function stock(){app.innerHTML=`<h1>Stock finder</h1><p class="lede">Physical place = Odoo location, always.</p><div class="scroll"><table><thead><tr><th>Situation</th><th>Odoo operation</th><th>From → To</th><th>Who</th><th>SOP</th></tr></thead><tbody>${STOCK.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function team(){app.innerHTML=`<h1>Team progress</h1><p class="lede">Live from the Academy sheet. Branch percentages are averages of everyone who signed in.</p><div id="tm"><p>Loading…</p></div>`;
+ serverGet('stats',{}).then(s=>{const b=s.branches||[];const top=(s.top||[]).filter(x=>x.branch===USER.branch);
+  document.getElementById('tm').innerHTML=`<div class="scroll"><table><thead><tr><th>Branch</th><th class="n">Signed in</th><th class="n">Expected</th><th class="n">Coverage</th><th class="n">Active 7 days</th><th class="n">Avg reading</th><th class="n">Avg games</th><th class="n">Avg overall</th><th class="n">Completed</th></tr></thead><tbody>${b.map(x=>`<tr><td>${esc(x.branch)}</td><td class="n">${+x.users}</td><td class="n">${+x.expected||''}</td><td class="n">${+x.coverage}%</td><td class="n">${+x.active7}</td><td class="n">${+x.read}%</td><td class="n">${+x.games}%</td><td class="n"><b>${+x.overall}%</b></td><td class="n">${+x.completed}</td></tr>`).join('')}</tbody></table></div>
+  <h2>${esc(USER.branch)}: leaderboard</h2>${top.slice(0,15).map((x,i)=>`<div class="row"><span>${i+1}. ${esc(x.name)} <span class="note">${esc(roleOf(x.role).name)}</span></span><b>${+x.overall}%</b></div>`).join('')||'<p class="note">No one yet.</p>'}`}).catch(()=>{document.getElementById('tm').innerHTML='<p>Team progress needs the Academy connection (open the app from its link). Your own progress is on Home.</p>'})}
+function me(){app.innerHTML=`<h1>My profile</h1><p>${esc(USER.name)} · ${esc(USER.code)} · ${esc(USER.branch)} · ${esc(roleOf(USER.role).name)}</p><p class="sync" id="sync">${QUEUE.length?QUEUE.length+' updates waiting to save':'All saved'}</p><p><button class="btn ghost" id="sw">Change position or branch</button> <button class="btn ghost" id="lo">Sign out of this phone</button></p>`;
+ document.getElementById('sw').onclick=()=>{const keep=USER;USER=null;login();document.getElementById('l_name').value=keep.name;document.getElementById('l_code').value=keep.code};
+ document.getElementById('lo').onclick=()=>{flush();USER=null;READ=new Set();BEST={};['ca-user','ca-read','ca-best'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});login()};flush()}
+/* ---------- games ---------- */
+const rnd=n=>Math.floor(Math.random()*n);const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};const pick=(a,n)=>shuffle(a).slice(0,n);
+function mcq(q,correct,wrongs,why){const opts=shuffle([correct,...pick([...new Set(wrongs.filter(w=>w!==correct))],3)]);return{q,opts,ans:opts.indexOf(correct),why}}
+const tbl=(docId,re)=>{const c=doc(docId).ch.find(x=>re.test(x.title));const t=[];(function walk(b){b.forEach(x=>{if(x.t==='table')t.push(x.rows);if(x.c)walk(x.c)})})(c?c.b:[]);return t};
+const strip=s=>String(s).replace(/\*\*/g,'');
+const GEN={
+ fabric(){const rows=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);return Array.from({length:10},(_,i)=>{const r=rows[rnd(rows.length)];return i%2?mcq(`Which fabric gives this benefit: "${r[2]}"?`,r[0],rows.map(x=>x[0]),`${r[0]}: ${r[1]}.`):mcq(`${r[0]}: what does the customer feel?`,r[2],rows.map(x=>x[2]),`${r[0]} is ${r[1].toLowerCase()}.`)})},
+ product(){const P=PRODUCTS;return Array.from({length:10},(_,i)=>{const p=P[rnd(P.length)];const k=i%4;
+  if(k===0)return mcq(`Which line is the ${p.name} from?`,p.line,P.map(x=>x.line),`${p.name} is in ${p.line}.`);
+  if(k===1)return mcq(`Which sizes does the ${p.name} come in?`,p.sizes,P.map(x=>x.sizes),`${p.sizes}.`);
+  if(k===2){const look=p.looks.split(' · ')[0];return mcq(`Best piece to complete the look with the ${p.name}?`,look,P.filter(x=>x.line!==p.line).map(x=>x.name.replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase())),`Suggested look: ${p.looks}.`)}
+  return mcq(`Which is the benefit of the ${p.name}?`,p.ben,P.filter(x=>x!==p).map(x=>x.ben),`Feature: ${p.feat}.`)})},
+ customer(){const rows=tbl('core',/^3\./).find(t=>/Signs/.test(t[0][1])).slice(1);return Array.from({length:10},()=>{const r=rows[rnd(rows.length)];return mcq(`Signs: ${r[1]}. Which customer type?`,r[0],rows.map(x=>x[0]),`What you do: ${r[3]}`)})},
+ specben(){const f=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);const items=[...f.map(r=>[r[1],'Feature']),...f.map(r=>[r[2],'Benefit']),...PRODUCTS.map(p=>[p.ben,'Benefit']),...PRODUCTS.filter(p=>p.feat.length<70).map(p=>[p.feat,'Feature'])];
+  return pick(items,10).map(([s,a])=>({q:`"${s}" is a…`,opts:['Feature','Benefit'],ans:a==='Feature'?0:1,why:a==='Benefit'?'It says what the customer feels or gains.':'It describes what the product is.'}))},
+ objection(){const rows=tbl('core',/^11\./)[0].slice(1);const bad=['"That\'s the price, sorry."','"Everyone buys it, just take it."','"I can give you a discount."','"Online is worse anyway."','"Then don\'t buy it."'];
+  return pick(rows,10).map(r=>mcq(`Customer: ${strip(r[0])} Best response?`,strip(r[2]),[...bad,...rows.filter(x=>x!==r).map(x=>strip(x[2]))].slice(0,30),`Real concern: ${r[1]}. Listen and acknowledge first (LAER).`))},
+ stock(){return Array.from({length:10},()=>{const r=STOCK[rnd(STOCK.length)];return mcq(`${r[0]}: which Odoo operation?`,r[1],STOCK.map(x=>x[1]),`${r[2]} · done by ${r[3]} · ${r[4]}`)})},
+ kpi(){return Array.from({length:10},(_,i)=>{const tk=60+rnd(140),upt=(20+rnd(20))/10,qty=Math.round(tk*upt),auv=220+rnd(200),net=qty*auv,vis=Math.round(tk/((12+rnd(14))/100));const k=i%4;const f=(x,d)=>x.toFixed(d);
+  if(k===0){const c=f(qty/tk,2);return mcq(`Tickets ${tk}, units ${qty}. UPT?`,c,[f(tk/qty,2),f(qty/tk+0.3,2),f(qty/tk-0.25,2)],'UPT = units ÷ tickets.')}
+  if(k===1){const c=Math.round(net/tk).toLocaleString('en-US');return mcq(`Net sales ${net.toLocaleString('en-US')} EGP, tickets ${tk}. ATV?`,c,[Math.round(net/qty).toLocaleString('en-US'),Math.round(net/tk*1.1).toLocaleString('en-US'),Math.round(net/tk*0.9).toLocaleString('en-US')],'ATV = net sales ÷ tickets.')}
+  if(k===2){const c=f(tk/vis*100,1)+'%';return mcq(`Visitors ${vis}, tickets ${tk}. Conversion?`,c,[f(vis/tk,1)+'%',f(tk/vis*100+4,1)+'%',f(tk/vis*100-3,1)+'%'],'Conversion = tickets ÷ visitors × 100.')}
+  const c=Math.round(net/qty).toLocaleString('en-US');return mcq(`Net sales ${net.toLocaleString('en-US')} EGP, units ${qty}. AUV?`,c,[Math.round(net/tk).toLocaleString('en-US'),Math.round(net/qty*1.12).toLocaleString('en-US'),Math.round(net/qty*0.88).toLocaleString('en-US')],'AUV = net sales ÷ units.')})},
+ cash(){const den=[200,100,50,20,10,5];return Array.from({length:10},(_,i)=>{const cnt=den.map(()=>rnd(15));const tot=cnt.reduce((s,c,j)=>s+c*den[j],0);const txt=den.map((d,j)=>cnt[j]?`${d}×${cnt[j]}`:'').filter(Boolean).join(', ');
+  if(i%2===0)return mcq(`Count: ${txt}. Total?`,tot.toLocaleString('en-US'),[tot+50,tot-20,tot+100].map(x=>x.toLocaleString('en-US')),'Multiply each note by its count and add.');
+  const exp=tot+[0,50,-30,100,-20][rnd(5)];const d=tot-exp;const s=d===0?'0':(d>0?'+':'')+d;return mcq(`Counted ${txt} (total ${tot.toLocaleString('en-US')}). Odoo expects ${exp.toLocaleString('en-US')}. Difference?`,s,['0','+50','-30','+100','-20','-50'].filter(x=>x!==s),'Difference = counted − expected. Target is 0; any difference is documented (SOP-17).')})},
+ sop(){const lists=[];doc('sop').ch.filter(c=>/^SOP-/.test(c.title)).forEach(c=>c.b.forEach(x=>{if(x.t==='ol'&&x.items.length>=4)lists.push([c.title,x.items])}));
+  return Array.from({length:10},()=>{const[t,it]=lists[rnd(lists.length)];const k=rnd(it.length-1);return mcq(`${t.slice(0,6)}: what comes right after "${strip(it[k]).slice(0,110)}"?`,strip(it[k+1]),it.filter((_,j)=>j!==k+1).map(strip),`${t}`)})},
+ approve(){const t=tbl('sop',/^SOP-52/)[0];const h=t[0];const names={SA:'Sales Associate',CSH:'Cashier',SS:'Senior Sales',ASM:'ASM',SM:'Store Manager',CM:'Cluster Manager',HQ:'Head office'};
+  const rows=t.slice(1).map(r=>{const j=r.findIndex((c,i)=>i>0&&/^A\b/.test(c));return j>0?[r[0],names[h[j]]||h[j]]:null}).filter(Boolean);
+  return pick(rows,10).map(r=>mcq(`Who approves: ${r[0]}?`,r[1],Object.values(names),`SOP-52 authority matrix.`))},
+ vm(){const rows=tbl('vm',/^3\./)[0].slice(1);const c2=doc('vm').ch.find(c=>/^2\./.test(c.title));const facts=c2?c2.b.filter(x=>x.t==='ul')[0].items.map(strip):[];
+  const qs=rows.map(r=>mcq(`Which zone? ${r[1]}`,r[0],rows.map(x=>x[0]),`Rule: ${r[2]}`));
+  facts.forEach(f=>{const p=f.split(':');if(p.length>1)qs.push(mcq(`What is the ${p[0].toLowerCase()}?`,p.slice(1).join(':').trim(),facts.filter(x=>x!==f).map(x=>x.split(':').slice(1).join(':').trim()),'VM Book 2.'))});
+  return shuffle(qs).slice(0,10)},
+ quiz(){return shuffle(QUIZ[USER.role]).slice(0,10).map(q=>{const opts=shuffle(q[1]);return{q:q[0],opts,ans:opts.indexOf(q[1][q[2]]),why:q[3]}})}};
+let G=null;let ANN=[],DIR=[],CONTENT_LOADED=false;
+function loadContent(){if(CONTENT_LOADED)return;CONTENT_LOADED=true;serverGet('content',{}).then(c=>{if(c&&Array.isArray(c.products)&&c.products.length){PRODUCTS.length=0;c.products.forEach((p,i)=>PRODUCTS.push({rank:+p.rank||i+1,name:String(p.name||''),line:String(p.line||''),price:+p.price||0,colors:String(p.colors||''),sizes:String(p.sizes||''),feat:String(p.feat||''),ben:String(p.ben||''),looks:String(p.looks||'')}))}
+ if(c&&Array.isArray(c.announcements))ANN=c.announcements.filter(a=>a.title);if(c&&Array.isArray(c.directory))DIR=c.directory.filter(d=>d.department);const h=location.hash.slice(1)||'home';if(['home','products','directory'].includes(h))route()}).catch(()=>{})}
+function directory(){app.innerHTML=`<h1>Who to call</h1><p class="lede">Head-office contacts by topic. Updated by Retail in the Academy content sheet.</p>${DIR.length?`<div class="scroll"><table><thead><tr><th>Department</th><th>Lead</th><th>Team</th><th>Call them for</th></tr></thead><tbody>${DIR.map(d=>`<tr><td>${esc(d.department)}</td><td>${esc(d.lead||'')}</td><td>${esc(d.team||'')}</td><td>${esc(d.for||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Loading contacts… (needs the Academy link)</p>'}`}
+function games(){const mine=ROLE_GAMES[USER.role];const others=Object.keys(GAMES).filter(g=>!mine.includes(g));
+ const card=g=>`<a class="game" href="#g-${g}" style="background:${GAMES[g].c}"><span class="pct">${BEST[g]!=null?BEST[g]+'%':'–'}</span><div><b>${esc(GAMES[g].t)}</b><br><small>${esc(GAMES[g].d)}</small></div><small>${(BEST[g]||0)>=PASS?'Passed ✓':'10 questions · pass '+PASS+'%'}</small></a>`;
+ app.innerHTML=`<h1>Games</h1><p class="lede">Each game has 10 questions and gives a %. Your best score counts. Pass = ${PASS}%. Questions change every time.</p><h2>My games</h2><div class="grid3">${mine.map(card).join('')}</div><h2>Extra practice</h2><div class="grid3">${others.map(card).join('')}</div>`}
+function play(id){if(!GEN[id]){games();return}G={id,qs:GEN[id](),i:0,ok:0,t0:Date.now(),locked:false};showQ()}
+function showQ(){const q=G.qs[G.i];app.innerHTML=`<p class="crumb"><a href="#games">Games</a> / ${esc(GAMES[G.id].t)}</p><div class="prog"><i style="width:${G.i/G.qs.length*100}%"></i></div>
+ <div class="q"><p class="note">Question ${G.i+1} of ${G.qs.length} · score ${G.ok}</p><h2>${esc(q.q)}</h2>${q.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}<p class="note" id="why"></p><button class="btn" id="nx" hidden>${G.i<G.qs.length-1?'Next':'See my score'}</button></div>`;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(G.locked)return;G.locked=true;const j=+b.dataset.j;if(j===q.ans){G.ok++;b.classList.add('ok')}else{b.classList.add('no');app.querySelectorAll('.opt')[q.ans].classList.add('ok')}
+  document.getElementById('why').innerHTML=inl(q.why||'');const nx=document.getElementById('nx');nx.hidden=false;nx.focus();nx.onclick=()=>{G.locked=false;G.i++;if(G.i<G.qs.length)showQ();else endG()}})}
+function endG(){const pct=Math.round(G.ok/G.qs.length*100),sec=Math.round((Date.now()-G.t0)/1000);const prev=BEST[G.id];if(prev==null||pct>prev){BEST[G.id]=pct;ls.set('ca-best',BEST)}
+ track('game',G.id,GAMES[G.id].t,pct,`${G.ok}/${G.qs.length} in ${sec}s`);
+ app.innerHTML=`<p class="crumb"><a href="#games">Games</a> / ${esc(GAMES[G.id].t)}</p><div class="q" style="text-align:center"><div class="big" style="color:${pct>=PASS?'#5F6B3A':'#8A6446'}">${pct}%</div><h2>${pct>=PASS?'Passed ✓':'Not yet: '+PASS+'% to pass'}</h2><p class="note">${G.ok} of ${G.qs.length} correct in ${sec} seconds · best ${BEST[G.id]}%</p><p><button class="btn" id="again">Play again</button> <a class="btn ghost" href="#games">All games</a></p></div>`;
+ document.getElementById('again').onclick=()=>play(G.id)}
+/* ---------- router ---------- */
+function route(){if(!USER){login();return}const h=location.hash.slice(1)||'home';let m;clearInterval(readTimer);
+ document.querySelectorAll('#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='lib'&&h.startsWith('d-'))||(t==='games'&&h.startsWith('g-'))||(t==='tools'&&['kpi','stock','directory'].includes(h)))});
+ if(h==='home')home();else if(h==='path')path();else if(h==='lib')lib();else if(h==='games')games();else if(h==='products')products();else if(h==='tools')tools();else if(h==='kpi')kpi();else if(h==='stock')stock();else if(h==='team')team();else if(h==='directory')directory();else if(h==='me')me();
+ else if(m=h.match(/^g-(\w+)$/))play(m[1]);else if(m=h.match(/^d-(\w+)-(\d+)$/))reader(m[1],+m[2]);else if(h==='search')search(document.getElementById('q').value);else home();
+ if(!h.startsWith('d-'))window.scrollTo(0,0)}
+document.getElementById('nav').insertAdjacentHTML('beforeend','<a href="#me">Me</a>');
+document.getElementById('sf').onsubmit=e=>{e.preventDefault();if(!document.getElementById('q').value.trim())return;if(location.hash==='#search')route();else location.hash='search'};
+window.addEventListener('hashchange',route);window.addEventListener('online',flush);route();
+};
+</script>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbw_X4ieCbWq1-m3l0hgvzZqLHwu57-REfBQRkrqk4Cntj14dvU7m24fhor7VoXuROo/exec', KEY='cloud_academy_data', app=document.getElementById('app');
+function store(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+function get(){return fetch(API+'?action=academy',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){if(!d||!d.academy)throw new Error('bad data');return d})}
+function start(d){window.__DATA=d;window.__START()}
+function toast(html,ms){var t=document.createElement('div');t.className='pwa-toast';t.innerHTML=html;document.body.appendChild(t);if(ms)setTimeout(function(){t.remove()},ms);return t}
+var cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(cached&&cached.academy){
+  start(cached);
+  get().then(function(d){if(d.v!==cached.v){store(d);var t=toast('New training content is ready. <button class="btn">Refresh</button>');t.querySelector('button').onclick=function(){location.reload()}}}).catch(function(){});
+}else{
+  app.innerHTML='<div class="card"><p><b>Loading the Academy…</b></p><p class="note">First time only. Next time it opens instantly, even with weak signal.</p></div>';
+  get().then(function(d){store(d);start(d)}).catch(function(){app.innerHTML='<div class="card"><p><b>No internet connection.</b></p><p class="note">Connect to Wi-Fi or mobile data once to download the Academy.</p><p><button class="btn" onclick="location.reload()">Try again</button></p></div>'});
+}
+/* offline support */
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
+/* install prompt */
+var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent), deferred=null;
+function seen(){try{return localStorage.getItem('cloud_install_hide')==='1'}catch(e){return false}}
+function hide(){try{localStorage.setItem('cloud_install_hide','1')}catch(e){}}
+function bar(text,btnText,onBtn){var t=toast('<span>'+text+'</span> <button class="btn">'+btnText+'</button> <button class="pwa-x" aria-label="Close">×</button>');t.querySelector('.btn').onclick=function(){onBtn(t)};t.querySelector('.pwa-x').onclick=function(){hide();t.remove()}}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone&&!seen())bar('Install CLOUD Academy on your phone','Install',function(t){deferred.prompt();deferred.userChoice.then(function(){t.remove();hide()})})});
+if(ios&&!standalone&&!seen())setTimeout(function(){bar('Install on iPhone: tap <b>Share</b> then <b>Add to Home Screen</b>','OK',function(t){hide();t.remove()})},2500);
+})();
+
+</script>
+</body>
+</html>
