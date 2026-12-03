@@ -266,13 +266,13 @@ const tbl=(docId,re)=>{const c=doc(docId).ch.find(x=>re.test(x.title));const t=[
 const strip=s=>String(s).replace(/\*\*/g,'');
 const GEN={
  fabric(){const rows=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);return Array.from({length:10},(_,i)=>{const r=rows[rnd(rows.length)];return i%2?mcq(`Which fabric gives this benefit: "${r[2]}"?`,r[0],rows.map(x=>x[0]),`${r[0]}: ${r[1]}.`):mcq(`${r[0]}: what does the customer feel?`,r[2],rows.map(x=>x[2]),`${r[0]} is ${r[1].toLowerCase()}.`)})},
- product(){const P=PRODUCTS;return Array.from({length:10},(_,i)=>{const p=P[rnd(P.length)];const k=i%4;
+ product(){const P=PRODUCTS;return Array.from({length:10},(_,i)=>{const k=i%4;const ok=P.filter(x=>k===0?x.line:k===1?x.sizes:k===2?x.looks:x.ben);const p=(ok.length?ok:P)[rnd((ok.length?ok:P).length)];
   if(k===0)return mcq(`Which line is the ${p.name} from?`,p.line,P.map(x=>x.line),`${p.name} is in ${p.line}.`);
   if(k===1)return mcq(`Which sizes does the ${p.name} come in?`,p.sizes,P.map(x=>x.sizes),`${p.sizes}.`);
   if(k===2){const look=p.looks.split(' · ')[0];return mcq(`Best piece to complete the look with the ${p.name}?`,look,P.filter(x=>x.line!==p.line).map(x=>x.name.replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase())),`Suggested look: ${p.looks}.`)}
-  return mcq(`Which is the benefit of the ${p.name}?`,p.ben,P.filter(x=>x!==p).map(x=>x.ben),`Feature: ${p.feat}.`)})},
+  return mcq(`Which is the benefit of the ${p.name}?`,p.ben,P.filter(x=>x!==p&&x.ben).map(x=>x.ben),`Feature: ${p.feat}.`)})},
  customer(){const rows=tbl('core',/^3\./).find(t=>/Signs/.test(t[0][1])).slice(1);return Array.from({length:10},()=>{const r=rows[rnd(rows.length)];return mcq(`Signs: ${r[1]}. Which customer type?`,r[0],rows.map(x=>x[0]),`What you do: ${r[3]}`)})},
- specben(){const f=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);const items=[...f.map(r=>[r[1],'Feature']),...f.map(r=>[r[2],'Benefit']),...PRODUCTS.map(p=>[p.ben,'Benefit']),...PRODUCTS.filter(p=>p.feat.length<70).map(p=>[p.feat,'Feature'])];
+ specben(){const f=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);const items=[...f.map(r=>[r[1],'Feature']),...f.map(r=>[r[2],'Benefit']),...PRODUCTS.filter(p=>p.ben).map(p=>[p.ben,'Benefit']),...PRODUCTS.filter(p=>p.feat&&p.feat.length<70).map(p=>[p.feat,'Feature'])];
   return pick(items,10).map(([s,a])=>({q:`"${s}" is a…`,opts:['Feature','Benefit'],ans:a==='Feature'?0:1,why:a==='Benefit'?'It says what the customer feels or gains.':'It describes what the product is.'}))},
  objection(){const rows=tbl('core',/^11\./)[0].slice(1);const bad=['"That\'s the price, sorry."','"Everyone buys it, just take it."','"I can give you a discount."','"Online is worse anyway."','"Then don\'t buy it."'];
   return pick(rows,10).map(r=>mcq(`Customer: ${strip(r[0])} Best response?`,strip(r[2]),[...bad,...rows.filter(x=>x!==r).map(x=>strip(x[2]))].slice(0,30),`Real concern: ${r[1]}. Listen and acknowledge first (LAER).`))},
