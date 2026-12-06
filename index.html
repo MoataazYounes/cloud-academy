@@ -119,6 +119,7 @@ mark{background:#ffe08a;color:#111;border-radius:3px}
 @media(prefers-reduced-motion:no-preference){.fill,.prog i{transition:width .4s}}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0}.kt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.kt .l{font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.kt .v{font-size:22px;font-weight:800;margin:2px 0}.kt .s{font-size:12px;color:var(--mute)}a.klink{display:block;text-decoration:none;color:inherit}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}.tabs a.on{background:var(--navy);color:#fff;border-color:var(--navy)}tr.click{cursor:pointer}tr.click:hover td{background:var(--card)}.opt2{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-top:1px solid var(--line);cursor:pointer}fieldset{border:1px solid var(--line)}legend{padding:0 4px}textarea{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#24324F;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;max-width:90%}
 .pwa-toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--navy);color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
 .pwa-toast span{flex:1;min-width:180px}.pwa-toast .btn{background:#fff;color:var(--navy);min-height:38px;padding:6px 14px}
 .pwa-x{background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}
@@ -228,7 +229,7 @@ function home(){const p=progress(),R=roleOf(USER.role);const next=required().fil
  <div class="grid2"><div><h2>Read next</h2>${next.map(x=>`<div class="row"><a href="#d-${x.k}">${esc(x.t)}</a><span class="note">${esc(x.g)}</span></div>`).join('')||'<p class="done">All required reading done ✓</p>'}</div>
  <div><h2>Games to pass</h2>${gs.map(g=>`<div class="row"><a href="#g-${g}">${esc(GAMES[g].t)}</a><span class="note">best ${BEST[g]||0}%</span></div>`).join('')||'<p class="done">All your games passed ✓</p>'}</div></div>
  ${ANN.length?`<h2>News from Retail</h2>${ANN.slice(0,5).map(a=>`<div class="box tip"><div class="bt">${esc(a.date||'')} · ${esc(a.title)}</div><p>${esc(a.message||'')}</p></div>`).join('')}`:''}
- <h2>Quick tools</h2><div class="grid3"><a class="card" href="#products"><b>Best-sellers</b><span>Our top 39 products: FAB, sizes, looks</span></a><a class="card" href="#stock"><b>Stock finder</b><span>Which Odoo operation</span></a><a class="card" href="#directory"><b>Who to call</b><span>Head-office contacts by topic</span></a></div>`;flush();loadContent()}
+ <h2>Quick tools</h2><div class="grid3"><a class="card" href="#products"><b>Best-sellers</b><span>Our top 39 products: FAB, sizes, looks</span></a><a class="card" href="#stock"><b>Stock finder</b><span>Which Odoo operation</span></a><a class="card" href="#files"><b>Files</b><span>Download the CLOUD files for your position</span></a><a class="card" href="#directory"><b>Who to call</b><span>Head-office contacts by topic</span></a></div>`;flush();loadContent()}
 function path(){const req=required();const groups=[...new Set(req.map(x=>x.g))];const p=progress();
  app.innerHTML=`<h1>My path</h1><p class="lede">Everything required for ${esc(roleOf(USER.role).name)}. Overall ${p.overall}%.</p>
  ${groups.map(g=>{const it=req.filter(x=>x.g===g);const n=it.filter(x=>READ.has(x.k)).length;return `<h2>${esc(g)} · ${Math.round(n/it.length*100)}%</h2>${it.map(x=>`<div class="row"><a href="#d-${x.k}">${esc(x.t)}</a><span class="${READ.has(x.k)?'done':'note'}">${READ.has(x.k)?'Read ✓':'Not read'}</span></div>`).join('')}`}).join('')}
@@ -239,10 +240,10 @@ function lib(){const groups=[['Everyone',['start','policy','odoo','tools','osop'
 let readTimer=null;
 function reader(id,n){const d=doc(id);if(!d){home();return}n=Math.min(Math.max(0,n),d.ch.length-1);const c=d.ch[n];const key=`${id}-${n}`;let lp=null;
  const toc=d.ch.map((x,i)=>{let p='';if(x.part&&x.part!==lp){lp=x.part;p=`<div class="pt">${esc(x.part)}</div>`}return p+`<a href="#d-${id}-${i}" class="${i===n?'on':''}">${READ.has(`${id}-${i}`)?'✓ ':''}${esc(x.title)}</a>`}).join('');
- const isRead=READ.has(key);
+ const isRead=READ.has(key);setTimeout(()=>readerFile(id,n),0);
  app.innerHTML=`<p class="crumb"><a href="#lib">Library</a> / ${esc(d.title)}</p><div class="reader"><nav class="toc">${toc}</nav><div>
  <select class="tocsel" id="tocsel" aria-label="Go to section">${d.ch.map((x,i)=>`<option value="${i}" ${i===n?'selected':''}>${READ.has(`${id}-${i}`)?'✓ ':''}${esc(x.title)}</option>`).join('')}</select>
- <article class="doc">${c.part?`<p class="crumb">${esc(c.part)}</p>`:''}<h1>${esc(c.title)}</h1>${rb(c.b)}
+ <article class="doc">${c.part?`<p class="crumb">${esc(c.part)}</p>`:''}<h1>${esc(c.title)}</h1><div id="dlb"></div>${rb(c.b)}
  <div class="readbar"><span id="rmsg">${isRead?'<span class="done">You read this ✓</span>':'Read the section, then confirm.'}</span>${isRead?'':'<button class="btn" id="rbtn" disabled>I read this (<span id="rs">20</span>s)</button>'}</div>
  <div class="pager">${n>0?`<a class="btn ghost" href="#d-${id}-${n-1}">← Previous</a>`:'<span></span>'}${n<d.ch.length-1?`<a class="btn ghost" href="#d-${id}-${n+1}">Next →</a>`:''}</div></article></div></div>`;
  document.getElementById('tocsel').onchange=e=>{location.hash=`d-${id}-${e.target.value}`};
@@ -424,6 +425,22 @@ function markView(id){app.innerHTML=`<h1>Mark final exam</h1><div id="mk"><p>Loa
    rpcCall('examMark',{id,b,c}).then(r=>{if(r.ok)el.innerHTML=`<div class="box tip"><p><b>${esc(r.result)}</b> · total ${r.total}/100 (Part B ${r.partB}, Part C ${r.partC}). Saved to the Exams sheet for HR.</p></div><p><a class="btn" href="#approvals">Back to approvals</a></p>`;else m.textContent=r.msg||'Could not save.'})}})
  .catch(()=>{document.getElementById('mk').innerHTML='<p>Needs an internet connection.</p>'})}
 
+
+/* ---------- files (private downloads by position) ---------- */
+let FILES=null;
+function loadFiles(){if(FILES)return Promise.resolve(FILES);return rpcCall('files').then(r=>{if(r&&r.auth===false){expire();return []}FILES=(r&&r.ok)?r.files:[];return FILES}).catch(()=>[])}
+function dl(id,btn){const old=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Downloading…'}
+ rpcCall('fileGet',{id:id}).then(r=>{if(!r||!r.ok){alertMsg(r&&r.msg?r.msg:'Could not download. Check your connection.');return}
+  const bin=atob(r.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u],{type:r.mime}));const a=document.createElement('a');a.href=url;a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);track('download',r.name,'',null,'')})
+ .catch(()=>alertMsg('Could not download. Check your connection.')).finally(()=>{if(btn){btn.disabled=false;btn.textContent=old}})}
+function alertMsg(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}
+function filesView(){app.innerHTML='<h1>Files</h1><p class="muted">The original CLOUD files for your position. Download, then "Save a copy" with the store and month — never fill the master.</p><div id="fl">Loading…</div>';
+ loadFiles().then(fs=>{const el=document.getElementById('fl');if(!el)return;if(!fs.length){el.textContent='No files for your position yet.';return}
+  el.innerHTML='<div class="grid3">'+fs.map(f=>`<div class="card"><b>${esc(f.name)}</b><span>${f.ref.startsWith('tools-')?`<a href="#d-tools-${f.ref.slice(6)}">How to use it</a>`:f.ref==='policy'?'<a href="#d-policy-0">Read in the app</a>':'<a href="#d-osop-0">Read in the app</a>'}</span><button class="btn" data-f="${esc(f.id)}">Download</button></div>`).join('')+'</div>';
+  el.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>dl(b.dataset.f,b))})}
+function readerFile(id,n){const ref=id==='tools'?'tools-'+n:id==='policy'?'policy':id==='osop'?'sop':null;if(!ref)return;
+ loadFiles().then(fs=>{const f=fs.find(x=>x.ref===ref);const el=document.getElementById('dlb');if(!f||!el)return;el.innerHTML=`<button class="btn" id="dlbtn">⬇ Download ${esc(f.name)}</button>`;document.getElementById('dlbtn').onclick=e=>dl(f.id,e.target)})}
 /* ---------- games ---------- */
 const rnd=n=>Math.floor(Math.random()*n);const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};const pick=(a,n)=>shuffle(a).slice(0,n);
 function mcq(q,correct,wrongs,why){const opts=shuffle([correct,...pick([...new Set(wrongs.filter(w=>w!==correct))],3)]);return{q,opts,ans:opts.indexOf(correct),why}}
@@ -480,8 +497,8 @@ function endG(){const pct=Math.round(G.ok/G.qs.length*100),sec=Math.round((Date.
 function route(){if(!USER){login();return}let h=location.hash.slice(1)||'home';let m;clearInterval(readTimer);
  document.querySelectorAll('#nav a[href="#kpis"],#nav a[href="#store"]').forEach(a=>a.style.display=odooOn()?'':'none');
  if(!isHead()&&(h==='kpis'||h==='kpi'||h.startsWith('store')))h='home';
- document.querySelectorAll('#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='lib'&&h.startsWith('d-'))||(t==='games'&&h.startsWith('g-'))||(t==='tools'&&['kpi','stock','directory'].includes(h))||(t==='store'&&h.startsWith('store-'))||(t==='team'&&['approvals','ready'].includes(h)||t==='team'&&h.startsWith('mark-'))||(t==='path'&&['tasks','exam'].includes(h)))});
- if(h==='home'){home();if(isHead()){homeKpi();homeBrief()}}else if(h==='kpis')kpis();else if(h==='store')storeView();else if(m=h.match(/^store-(\w+)$/))storeView(m[1]);else if(h==='exam')examView();else if(m=h.match(/^mark-([\w-]+)$/))markView(m[1]);else if(h==='tasks')tasksView();else if(h==='approvals')approvals();else if(h==='ready')readinessView();else if(h==='path')path();else if(h==='lib')lib();else if(h==='games')games();else if(h==='products')products();else if(h==='tools')tools();else if(h==='stock')stock();else if(h==='team')team();else if(h==='directory')directory();else if(h==='me')me();
+ document.querySelectorAll('#nav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',h===t||(t==='lib'&&h.startsWith('d-'))||(t==='games'&&h.startsWith('g-'))||(t==='tools'&&['files','kpi','stock','directory'].includes(h))||(t==='store'&&h.startsWith('store-'))||(t==='team'&&['approvals','ready'].includes(h)||t==='team'&&h.startsWith('mark-'))||(t==='path'&&['tasks','exam'].includes(h)))});
+ if(h==='home'){home();if(isHead()){homeKpi();homeBrief()}}else if(h==='kpis')kpis();else if(h==='store')storeView();else if(m=h.match(/^store-(\w+)$/))storeView(m[1]);else if(h==='exam')examView();else if(m=h.match(/^mark-([\w-]+)$/))markView(m[1]);else if(h==='tasks')tasksView();else if(h==='approvals')approvals();else if(h==='ready')readinessView();else if(h==='path')path();else if(h==='lib')lib();else if(h==='games')games();else if(h==='products')products();else if(h==='tools')tools();else if(h==='files')filesView();else if(h==='stock')stock();else if(h==='team')team();else if(h==='directory')directory();else if(h==='me')me();
  else if(m=h.match(/^g-(\w+)$/))play(m[1]);else if(m=h.match(/^d-(\w+)-(\d+)$/))reader(m[1],+m[2]);else if(h==='search')search(document.getElementById('q').value);else home();
  if(!h.startsWith('d-'))window.scrollTo(0,0)}
 document.getElementById('nav').insertAdjacentHTML('beforeend','<a href="#me">Me</a>');
