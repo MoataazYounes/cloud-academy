@@ -936,7 +936,7 @@ const ARD={Mon:'الإثنين',Tue:'الثلاثاء',Wed:'الأربعاء',Th
 const TT=x=>trStr(x)||x;
 const ARP=[
 [/^Everything required for (.+): (\d+) of (\d+) lessons read · (\d+) of (\d+) games passed · overall (\d+)%\.$/,m=>'كل المطلوب لـ '+TT(m[1])+': '+m[2]+' من '+m[3]+' دروس مقروءة · '+m[4]+' من '+m[5]+' ألعاب ناجحة · الإجمالي '+m[6]+'%.'],
-[/^⬇ Download (.+)$/,m=>'⬇ تحميل '+TT(m[1])],[/^Opens in (.+)\.$/,m=>'يفتح في '+TT(m[1])+'.'],[/^(.+) \(you\)$/,m=>TT(m[1])+' (أنت)'],
+[/^⬇ Download (.+)$/,m=>'⬇ تحميل '+TT(m[1])],[/^Opens in (.+)\.$/,m=>'يفتح في '+TT(m[1])+'.'],[/^You are #(\d+) in (.+?)( ·)?$/,m=>'أنت رقم #'+m[1]+' في '+m[2]+(m[3]||'')],[/^(.+) \(you\)$/,m=>TT(m[1])+' (أنت)'],
 [/^Open: “Have you tried our (.+)\? It’s (.+), really comfortable\.”$/,m=>'الافتتاح: “جربت الـ '+m[1]+' بتاعنا؟ خامته '+m[2]+' ومريح جداً.”'],
 [/^Close: “It looks great with the (.+): try them together\.”$/,m=>'الإغلاق: “شكله حلو جداً مع الـ '+m[1]+'، جربهم مع بعض.”'],
 [/^Benefit: “(.+)”$/,m=>'الفائدة: “'+m[1]+'”'],
