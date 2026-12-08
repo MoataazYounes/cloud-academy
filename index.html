@@ -334,6 +334,12 @@ window.__START=function(){
 const API_URL='https://script.google.com/macros/s/AKfycbw_X4ieCbWq1-m3l0hgvzZqLHwu57-REfBQRkrqk4Cntj14dvU7m24fhor7VoXuROo/exec';
 const DATA=window.__DATA;
 const D=DATA.academy, PRODUCTS=DATA.products;
+(function(){let L=null;try{L=localStorage.getItem('ca-lang')}catch(e){}const M=DATA.ardata;if(L!=='ar'||!M)return;const t=x=>typeof x==='string'&&M[x]?M[x]:x;
+ (DATA.odoo||[]).forEach(v=>{v.en_t=v.t;v.t=t(v.t);v.mod=t(v.mod);v.sum=t(v.sum);if(Array.isArray(v.steps))v.steps=v.steps.map(t);if(Array.isArray(v.tips))v.tips=v.tips.map(t);else v.tips=t(v.tips)});
+ Object.values(DATA.tasks||{}).forEach(a=>a.forEach(x=>{x.task=t(x.task);x.std=t(x.std)}));
+ (DATA.products||[]).forEach(p=>{p.feat=t(p.feat);p.ben=t(p.ben)});
+ const E=DATA.evt;if(E){Object.values(E.F||{}).forEach(f=>{f.d=t(f.d);f.h=t(f.h);f.l=(f.l||[]).map(t)});if(E.LV)E.LV=E.LV.map(t)}
+ DATA.arui=Object.assign(DATA.arui||{},Object.fromEntries(Object.keys(E&&E.F||{}).concat(Object.values(E&&E.T||{}).flatMap(r=>r.s.map(x=>x.n))).filter(k=>M[k]).map(k=>[k,M[k]])))})();
 const BRANCHES=['District 5 (D5)','Mall of Egypt (MOE)','Mall of Arabia (MOA)','City Stars (CTS)','Park Mall','Mall of Tanta','Green Plaza (GP)','North Coast','Head Office'];
 const ROLES=[{id:'sa',name:'Sales Associate',c:'#24324F'},{id:'csh',name:'Cashier',c:'#5B7A99'},{id:'ss',name:'Senior Sales',c:'#5F6B3A'},{id:'asm',name:'Assistant Store Manager',c:'#8A6446'},{id:'sm',name:'Store Manager',c:'#6B7280'},{id:'cm',name:'Cluster Manager',c:'#111111'},{id:'am',name:'Area Manager',c:'#3d2f5a'},{id:'hor',name:'Head of Retail',c:'#0f1a33'},{id:'vm',name:'Visual Merchandiser',c:'#7a3e5a'},{id:'avm',name:'Area VM',c:'#5a2e44'},{id:'hvm',name:'Head of VM',c:'#3e1f2f'},{id:'isvm',name:'In-store VM',c:'#9a5a78'},{id:'fin',name:'Finance',c:'#2f4f4f'},{id:'plan',name:'Planning & Merchandising',c:'#4a5d23'},{id:'hr',name:'HR',c:'#6b3e26'}];
 const BOOK={avm:'vmlead',hvm:'vmlead',isvm:'vm'};const bookOf=r=>BOOK[r]||r;
@@ -404,7 +410,7 @@ function confetti(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-mo
 const QUIZ=DATA.quiz, STOCK=DATA.stock;
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const doc=id=>D.docs.find(d=>d.id===id);
+const docEN=id=>D.docs.find(d=>d.id===id);const doc=id=>(typeof LANG!=='undefined'&&LANG==='ar'&&DATA.ar&&DATA.ar[id])||docEN(id);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let USER=ls.get('ca-user',null);if(USER&&!USER.tok)USER=null;let READ=new Set(ls.get('ca-read',[])), BEST=ls.get('ca-best',{}), QUEUE=ls.get('ca-queue',[]);
 const idx={};D.docs.forEach(d=>d.ch.forEach((c,i)=>{const m=c.title.match(/^(SOP-\d{2}|F-\d{2})\b/);if(m)idx[m[1]]=`d-${d.id}-${i}`}));
@@ -511,7 +517,7 @@ function reader(id,n){const d=doc(id);if(!d){home();return}n=Math.min(Math.max(0
 setTimeout(()=>readerExtras(id,n),0);
  window.scrollTo(0,0)}
 function search(q){q=q.trim();const w=q.toLowerCase().split(/\s+/).filter(Boolean);const res=[];
- D.docs.forEach(d=>d.ch.forEach((c,i)=>{const T=(c.title+' '+c.txt).toLowerCase();if(!w.every(x=>T.includes(x)))return;const s=w.reduce((a,x)=>a+(c.title.toLowerCase().includes(x)?10:0)+(T.split(x).length-1),0);const p=T.indexOf(w[0]);res.push({d,c,i,s,snip:(c.title+' '+c.txt).slice(Math.max(0,p-60),p+140)})}));
+ D.docs.map(d=>doc(d.id)).forEach(d=>d.ch.forEach((c,i)=>{const T=(c.title+' '+c.txt).toLowerCase();if(!w.every(x=>T.includes(x)))return;const s=w.reduce((a,x)=>a+(c.title.toLowerCase().includes(x)?10:0)+(T.split(x).length-1),0);const p=T.indexOf(w[0]);res.push({d,c,i,s,snip:(c.title+' '+c.txt).slice(Math.max(0,p-60),p+140)})}));
  PRODUCTS.forEach(pr=>{const T=Object.values(pr).join(' ').toLowerCase();if(w.every(x=>T.includes(x)))res.push({prod:pr,s:20})});
  ovList().forEach(g=>{const raw=g.t+' '+g.sum+' '+(g.steps||[]).join(' ');const T=raw.toLowerCase();if(!w.every(x=>T.includes(x)))return;const p=T.indexOf(w[0]);res.push({ov:g,s:15+(g.t.toLowerCase().includes(w[0])?10:0),snip:raw.slice(Math.max(0,p-60),p+140)})});
  res.sort((a,b)=>b.s-a.s);const hl=s=>{let h=esc(s);w.forEach(x=>{h=h.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return h};
@@ -923,9 +929,48 @@ function evAutoFill(code,period,T,d,after){const b=document.getElementById('evau
 
 /* ---------- Arabic interface ---------- */
 const AR={Home:'الرئيسية',Learn:'التعلم',Play:'العب',Sell:'البيع',More:'المزيد',KPIs:'المؤشرات','My KPIs':'مؤشراتي',Store:'الفرع',News:'الأخبار',Evaluations:'التقييمات','Who can do what':'الصلاحيات',Rankings:'الترتيب','Monthly targets':'التارجت الشهري',Attendance:'الحضور','Checklists and audits':'قوائم المراجعة',Requests:'الطلبات','Customer feedback':'آراء العملاء','My certificates':'شهاداتي','My career path':'مساري الوظيفي','Onboarding · first 90 days':'خطة أول ٩٠ يوم',Save:'حفظ',Send:'إرسال',Submit:'إرسال',Cancel:'إلغاء',Approve:'موافقة',Reject:'رفض',Loading:'جاري التحميل',Post:'نشر',Like:'إعجاب',Comment:'تعليق','Show more':'المزيد','Save draft':'حفظ مسودة','Share with employee':'مشاركة مع الموظف','Send to store manager':'إرسال لمدير الفرع','I agree':'موافق','I disagree':'غير موافق','Send my reply':'إرسال ردي','Download PDF':'تحميل PDF','Download Excel':'تحميل Excel','What is expected from me':'المطلوب مني',Library:'المكتبة','Daily challenge':'تحدي اليوم','My games':'ألعابي','Play again':'العب مرة أخرى','All games':'كل الألعاب','Next question':'السؤال التالي',Month:'الشهر',Day:'اليوم',From:'من',To:'إلى',Details:'التفاصيل',Type:'النوع',Position:'الوظيفة',Sales:'المبيعات',Operations:'التشغيل',Competencies:'الكفاءات','Score so far':'الدرجة حتى الآن',Overall:'الإجمالي',Rating:'التقييم',Status:'الحالة','My evaluations':'تقييماتي','My team':'فريقي','New request':'طلب جديد','My requests':'طلباتي','Waiting':'في الانتظار',Approved:'تمت الموافقة',Rejected:'مرفوض',Done:'تم','Store league':'دوري الفروع','Staff ranking':'ترتيب الموظفين','Whole company':'الشركة كلها','Everyone on time':'الكل في الميعاد','On time':'في الميعاد',Late:'متأخر',Absent:'غائب','Day off':'إجازة أسبوعية',Leave:'إجازة','Opening checklist':'قائمة الفتح','Closing checklist':'قائمة القفل','Floor check':'مراجعة الأرضية','VM check':'مراجعة العرض','Store audit':'زيارة مراجعة','Split equally':'تقسيم بالتساوي','Save targets':'حفظ التارجت','Sign out':'تسجيل خروج','Odoo videos':'فيديوهات أودو',Products:'المنتجات','Best sellers':'الأكثر مبيعاً','All clear ✓':'لا يوجد جديد ✓','Sales and store':'المبيعات والفرع','Daily store work':'شغل الفرع اليومي','My work':'شغلي','Learn and play':'تعلم والعب','Help':'مساعدة','Settings':'الإعدادات','Store today':'الفرع النهارده','Sell slow & zero':'بيع الراكد','Sell slow items':'بيع الراكد','Find a product':'ابحث عن منتج','Checklists & audits':'قوائم المراجعة','Checklists':'قوائم المراجعة','Certificates':'الشهادات','Career path':'المسار الوظيفي','First 90 days':'أول ٩٠ يوم','Stock finder':'دليل المخزون','Files & forms':'الملفات والنماذج','Team':'الفريق','Idea or problem':'فكرة أو مشكلة','Light / dark':'فاتح / غامق','My profile':'ملفي','Targets':'التارجت','Feedback':'آراء العملاء','Today’s priorities':'أولويات النهارده','Store health':'صحة الفرع','Beat the clock':'سباق الوقت','Match the pairs':'طابق الصور','True or false':'صح ولا غلط'};
-let LANG=localStorage.getItem('ca-lang')||'en',LOBS=null;
-function trNode(root){if(LANG!=='ar')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&AR[t]){n.nodeValue=n.nodeValue.replace(t,AR[t])}}root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(e=>{const t=e.getAttribute('placeholder');if(AR[t])e.setAttribute('placeholder',AR[t])})}
-function langApply(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';if(LOBS){LOBS.disconnect();LOBS=null}if(LANG==='ar'){trNode(document.body);LOBS=new MutationObserver(m=>{LOBS.disconnect();m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1)trNode(n);else if(n.nodeType===3&&AR[n.nodeValue.trim()])n.nodeValue=AR[n.nodeValue.trim()]}));LOBS.observe(document.body,{childList:true,subtree:true})});LOBS.observe(document.body,{childList:true,subtree:true})}}
+var LANG=(function(){try{return localStorage.getItem('ca-lang')}catch(e){return null}})()||'en',LOBS=null;
+const ARUI=Object.assign({},DATA.arui||{},AR);
+const NUMRE=/\d[\d,.]*/g;
+const ARD={Mon:'الإثنين',Tue:'الثلاثاء',Wed:'الأربعاء',Thu:'الخميس',Fri:'الجمعة',Sat:'السبت',Sun:'الأحد',Monday:'الإثنين',Tuesday:'الثلاثاء',Wednesday:'الأربعاء',Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sunday:'الأحد',Jan:'يناير',Feb:'فبراير',Mar:'مارس',Apr:'أبريل',May:'مايو',Jun:'يونيو',Jul:'يوليو',Aug:'أغسطس',Sep:'سبتمبر',Oct:'أكتوبر',Nov:'نوفمبر',Dec:'ديسمبر',January:'يناير',February:'فبراير',March:'مارس',April:'أبريل',June:'يونيو',July:'يوليو',August:'أغسطس',September:'سبتمبر',October:'أكتوبر',November:'نوفمبر',December:'ديسمبر'};
+const TT=x=>trStr(x)||x;
+const ARP=[
+[/^Everything required for (.+): (\d+) of (\d+) lessons read · (\d+) of (\d+) games passed · overall (\d+)%\.$/,m=>'كل المطلوب لـ '+TT(m[1])+': '+m[2]+' من '+m[3]+' دروس مقروءة · '+m[4]+' من '+m[5]+' ألعاب ناجحة · الإجمالي '+m[6]+'%.'],
+[/^⬇ Download (.+)$/,m=>'⬇ تحميل '+TT(m[1])],[/^Opens in (.+)\.$/,m=>'يفتح في '+TT(m[1])+'.'],[/^(.+) \(you\)$/,m=>TT(m[1])+' (أنت)'],
+[/^Open: “Have you tried our (.+)\? It’s (.+), really comfortable\.”$/,m=>'الافتتاح: “جربت الـ '+m[1]+' بتاعنا؟ خامته '+m[2]+' ومريح جداً.”'],
+[/^Close: “It looks great with the (.+): try them together\.”$/,m=>'الإغلاق: “شكله حلو جداً مع الـ '+m[1]+'، جربهم مع بعض.”'],
+[/^Benefit: “(.+)”$/,m=>'الفائدة: “'+m[1]+'”'],
+[/^(.+) costs ([\d,.]+) EGP$/,m=>'سعر '+m[1]+' هو '+m[2]+' جنيه'],
+[/^Standard: (.+)$/,m=>'المعيار: '+TT(m[1])],
+[/^(\d+) videos with written steps · for (.+)$/,m=>m[1]+' فيديو بخطوات مكتوبة · لـ '+TT(m[2])],
+[/^Next-level lessons started \(read the (.+) book\)$/,m=>'بدأ دروس المستوى التالي (اقرأ كتاب '+TT(m[1])+')'],
+[/^What the (.+) is evaluated on$/,m=>'على ماذا يُقيَّم '+TT(m[1])],
+[/^pieces in (.+)$/,m=>'قطعة في '+TT(m[1])],
+[/^Top players in (.+)$/,m=>'أفضل اللاعبين في '+m[1]],
+[/^Today at (.+)$/,m=>'اليوم في '+m[1]],
+[/^(.+): leaderboard$/,m=>m[1]+': لوحة المتصدرين'],
+[/^Hi (.+?) ?👋$/,m=>'أهلاً '+m[1]+' 👋'],
+[/^What happened in your store today, (.+)\?$/,m=>'ماذا حدث في فرعك اليوم يا '+m[1]+'؟'],
+[/^✓ signed by (.+) · (.+)$/,m=>'✓ اعتمده '+m[1]+' · '+m[2]],
+[/^Manager \(Odoo\): (.+)$/,m=>'المدير (Odoo): '+m[1]],
+[/^You see KPIs and store data for: (.+)$/,m=>'ترى المؤشرات وبيانات الفروع لـ: '+TT(m[1])],
+[/^(.+) — (.+)\. What is the benefit for the customer\?$/,m=>m[1]+' — '+m[2]+'. ما فائدتها للعميل؟'],
+[/^(🏬 )?(.+) \(whole store\)$/,m=>(m[1]||'')+m[2]+' (الفرع كله)'],
+[/^served by (.+)$/,m=>'خدمه '+m[1]],
+[/^(.+) \(code (\d+)\)$/,m=>m[1]+' (كود '+m[2]+')'],
+[/^Every POS sale where you are chosen as the Sales Person \((.+)\)\. Net = after returns, excl\. VAT\.$/,m=>'كل بيعة POS تم اختيارك فيها كـ Sales Person ('+m[1]+'). الصافي = بعد المرتجعات وبدون الضريبة.'],
+[/^(.+) ·$/,m=>{const r=trStr(m[1]);return r?r+' ·':null}],
+[/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December)( \d{4})?$/i,m=>ARD[m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()]+' '+m[2]+' '+ARD[m[3][0].toUpperCase()+m[3].slice(1).toLowerCase()]+(m[4]||'')],
+[/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/i,m=>ARD[m[1][0].toUpperCase()+m[1].slice(1).toLowerCase()]+' '+m[2]]
+];
+function trStr(t){if(!t)return null;const s=t.replace(/\s+/g,' ').trim();if(!s||!/[A-Za-z]/.test(s))return null;if(ARUI[s])return ARUI[s];for(const[re,f]of ARP){const m=s.match(re);if(m){const r=f(m);if(r)return r}}
+ const nums=s.match(NUMRE)||[];if(nums.length){const k=s.replace(NUMRE,'{n}');const v=ARUI[k];if(v){let i=0;return v.replace(/\{n\}/g,()=>nums[i++]||'')}}
+ if(s.includes(' · ')){const parts=s.split(' · ');let ch=false;const out=parts.map(p=>{const r=trStr(p);if(r){ch=true;return r}return p});if(ch)return out.join(' · ')}
+ const m=s.match(/^([^A-Za-z]*)(.*?)([^A-Za-z]*)$/);if(m&&(m[1]||m[3])&&m[2]!==s){const r=trStr(m[2]);if(r)return m[1]+r+m[3]}
+ return null}
+function trNode(root){if(LANG!=='ar')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)?2:1});let n;while(n=w.nextNode()){const r=trStr(n.nodeValue);if(r){const lead=n.nodeValue.match(/^\s*/)[0],tail=n.nodeValue.match(/\s*$/)[0];n.nodeValue=lead+r+tail}}
+ if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);const r=v&&trStr(v);if(r)e.setAttribute(a,r)}))}
+function langApply(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';if(LOBS){LOBS.disconnect();LOBS=null}if(LANG==='ar'){trNode(document.body);LOBS=new MutationObserver(m=>{LOBS.disconnect();m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1)trNode(n);else if(n.nodeType===3){const r=trStr(n.nodeValue);if(r)n.nodeValue=r}}));LOBS.observe(document.body,{childList:true,subtree:true})});LOBS.observe(document.body,{childList:true,subtree:true})}}
 function langToggle(){LANG=LANG==='ar'?'en':'ar';localStorage.setItem('ca-lang',LANG);location.reload()}
 
 try{window.track=track}catch(e){}
@@ -1292,7 +1337,7 @@ function myCard(m){const t=m.today||{},x=m.mtd||{};const sa=x.sales!=null?x.sale
 /* ---------- games ---------- */
 const rnd=n=>Math.floor(Math.random()*n);const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};const pick=(a,n)=>shuffle(a).slice(0,n);
 function mcq(q,correct,wrongs,why){const opts=shuffle([correct,...pick([...new Set(wrongs.filter(w=>w!==correct))],3)]);return{q,opts,ans:opts.indexOf(correct),why}}
-const tbl=(docId,re)=>{const c=doc(docId).ch.find(x=>re.test(x.title));const t=[];(function walk(b){b.forEach(x=>{if(x.t==='table')t.push(x.rows);if(x.c)walk(x.c)})})(c?c.b:[]);return t};
+const tbl=(docId,re)=>{const E=docEN(docId),i=E.ch.findIndex(x=>re.test(x.title)),A=LANG==='ar'&&DATA.ar&&DATA.ar[docId]?DATA.ar[docId].ch[i]:null;const W=c=>{const t=[];(function walk(b){b.forEach(x=>{if(x.t==='table')t.push(x.rows);if(x.c)walk(x.c)})})(c?c.b:[]);return t};const t=W(E.ch[i]),ta=W(A);return t.map((r,k)=>{const a=ta[k]&&ta[k].length===r.length?ta[k]:r;a.en=r;return a})};
 const strip=s=>String(s).replace(/\*\*/g,'');
 const GEN={
  duel(){const L=WEB.filter(w=>+w.p>0&&w.img);const out=[];let g=0;while(out.length<10&&g++<400){const a=L[rnd(L.length)],b=L[rnd(L.length)];if(a.t===b.t||Math.abs(a.p-b.p)<Math.min(a.p,b.p)*.15)continue;const o=shuffle([a,b]);const hi=+o[0].p>+o[1].p?0:1;out.push({q:'Which one costs more?',opts:o.map(x=>titleCase(x.t)),oimg:o.map(x=>x.img),ans:hi,why:`${titleCase(o[0].t)}: **${(+o[0].p).toLocaleString('en-US')} EGP** · ${titleCase(o[1].t)}: **${(+o[1].p).toLocaleString('en-US')} EGP**. Knowing prices by heart makes add-on selling easy.`})}return out},
@@ -1302,14 +1347,14 @@ const GEN={
  fabpic(){const L=shuffle(WEB.filter(w=>w.f)).slice(0,10);const F=[...new Set(WEB.map(w=>w.f).filter(Boolean))].map(titleCase);return L.map(w=>{const q=mcq(`${titleCase(w.t)}: which fabric is it made of?`,titleCase(w.f),F,`${titleCase(w.t)} is made of ${titleCase(w.f)}${w.fam?' ('+w.fam+' family)':''}. Touch it on the floor and say the feeling, not the name.`);q.img=w.img;return q})},
  price(){const L=shuffle(WEB.filter(w=>+w.p>0)).slice(0,10);return L.map(w=>{const p=+w.p,r=x=>Math.round(x/10)*10;const W=[r(p*1.2),r(p*.8),r(p*1.35),r(p*.7),r(p+200),r(p-150)].filter(x=>x>0&&x!==p).map(x=>x.toLocaleString('en-US')+' EGP');const q=mcq(`What is the price of the ${titleCase(w.t)}?`,p.toLocaleString('en-US')+' EGP',W,`${titleCase(w.t)} is ${p.toLocaleString('en-US')} EGP. Prices can change with promotions: check the POS.`);q.img=w.img;return q})},
  fab(){const rows=tbl('materials',/^10\./)[0].slice(1),ps=tbl('fab',/^7\./)[0].slice(1);return Array.from({length:10},(_,i)=>{if(i%3===2){const r=ps[rnd(ps.length)];return mcq(`${r[0]}: which line sells the benefit?`,r[3],ps.map(x=>x[3]),`Feature: ${r[1]}. Advantage: ${r[2]}.`)}const r=rows[rnd(rows.length)];return i%2?mcq(`Which feature gives this benefit: "${r[3]}"?`,r[1],rows.map(x=>x[1]),`${r[0]}: ${r[2]}.`):mcq(`${r[0]} — ${r[1]}. What is the benefit for the customer?`,r[3],rows.map(x=>x[3]),`Because it ${r[2].toLowerCase()}.`)})},
- fabric(){const rows=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);return Array.from({length:10},(_,i)=>{const r=rows[rnd(rows.length)];return i%2?mcq(`Which fabric gives this benefit: "${r[2]}"?`,r[0],rows.map(x=>x[0]),`${r[0]}: ${r[1]}.`):mcq(`${r[0]}: what does the customer feel?`,r[2],rows.map(x=>x[2]),`${r[0]} is ${r[1].toLowerCase()}.`)})},
+ fabric(){const rows=tbl('core',/^2\./).find(t=>/Fabric/.test((t.en||t)[0][0])).slice(1);return Array.from({length:10},(_,i)=>{const r=rows[rnd(rows.length)];return i%2?mcq(`Which fabric gives this benefit: "${r[2]}"?`,r[0],rows.map(x=>x[0]),`${r[0]}: ${r[1]}.`):mcq(`${r[0]}: what does the customer feel?`,r[2],rows.map(x=>x[2]),`${r[0]} is ${r[1].toLowerCase()}.`)})},
  product(){const P=PRODUCTS;return Array.from({length:10},(_,i)=>{const k=i%4;const ok=P.filter(x=>k===0?x.line:k===1?x.sizes:k===2?x.looks:x.ben);const p=(ok.length?ok:P)[rnd((ok.length?ok:P).length)];
   if(k===0)return mcq(`Which line is the ${p.name} from?`,p.line,P.map(x=>x.line),`${p.name} is in ${p.line}.`);
   if(k===1)return mcq(`Which sizes does the ${p.name} come in?`,p.sizes,P.map(x=>x.sizes),`${p.sizes}.`);
   if(k===2){const look=p.looks.split(' · ')[0];return mcq(`Best piece to complete the look with the ${p.name}?`,look,P.filter(x=>x.line!==p.line).map(x=>x.name.replace(/\b\w+/g,w=>w[0]+w.slice(1).toLowerCase())),`Suggested look: ${p.looks}.`)}
   return mcq(`Which is the benefit of the ${p.name}?`,p.ben,P.filter(x=>x!==p&&x.ben).map(x=>x.ben),`Feature: ${p.feat}.`)})},
- customer(){const rows=tbl('core',/^3\./).find(t=>/Signs/.test(t[0][1])).slice(1);return Array.from({length:10},()=>{const r=rows[rnd(rows.length)];return mcq(`Signs: ${r[1]}. Which customer type?`,r[0],rows.map(x=>x[0]),`What you do: ${r[3]}`)})},
- specben(){const f=tbl('core',/^2\./).find(t=>/Fabric/.test(t[0][0])).slice(1);const items=[...f.map(r=>[r[1],'Feature']),...f.map(r=>[r[2],'Benefit']),...PRODUCTS.filter(p=>p.ben).map(p=>[p.ben,'Benefit']),...PRODUCTS.filter(p=>p.feat&&p.feat.length<70).map(p=>[p.feat,'Feature'])];
+ customer(){const rows=tbl('core',/^3\./).find(t=>/Signs/.test((t.en||t)[0][1])).slice(1);return Array.from({length:10},()=>{const r=rows[rnd(rows.length)];return mcq(`Signs: ${r[1]}. Which customer type?`,r[0],rows.map(x=>x[0]),`What you do: ${r[3]}`)})},
+ specben(){const f=tbl('core',/^2\./).find(t=>/Fabric/.test((t.en||t)[0][0])).slice(1);const items=[...f.map(r=>[r[1],'Feature']),...f.map(r=>[r[2],'Benefit']),...PRODUCTS.filter(p=>p.ben).map(p=>[p.ben,'Benefit']),...PRODUCTS.filter(p=>p.feat&&p.feat.length<70).map(p=>[p.feat,'Feature'])];
   return pick(items,10).map(([s,a])=>({q:`"${s}" is a…`,opts:['Feature','Benefit'],ans:a==='Feature'?0:1,why:a==='Benefit'?'It says what the customer feels or gains.':'It describes what the product is.'}))},
  objection(){const rows=tbl('core',/^11\./)[0].slice(1);const bad=['"That\'s the price, sorry."','"Everyone buys it, just take it."','"I can give you a discount."','"Online is worse anyway."','"Then don\'t buy it."'];
   return pick(rows,10).map(r=>mcq(`Customer: ${strip(r[0])} Best response?`,strip(r[2]),[...bad,...rows.filter(x=>x!==r).map(x=>strip(x[2]))].slice(0,30),`Real concern: ${r[1]}. Listen and acknowledge first (LAER).`))},
@@ -1324,7 +1369,7 @@ const GEN={
   const exp=tot+[0,50,-30,100,-20][rnd(5)];const d=tot-exp;const s=d===0?'0':(d>0?'+':'')+d;return mcq(`Counted ${txt} (total ${tot.toLocaleString('en-US')}). Odoo expects ${exp.toLocaleString('en-US')}. Difference?`,s,['0','+50','-30','+100','-20','-50'].filter(x=>x!==s),'Difference = counted − expected. Target is 0; any difference is documented (SOP-17).')})},
  sop(){const lists=[];doc('sop').ch.filter(c=>/^SOP-/.test(c.title)).forEach(c=>c.b.forEach(x=>{if(x.t==='ol'&&x.items.length>=4)lists.push([c.title,x.items])}));
   return Array.from({length:10},()=>{const[t,it]=lists[rnd(lists.length)];const k=rnd(it.length-1);return mcq(`${t.slice(0,6)}: what comes right after "${strip(it[k]).slice(0,110)}"?`,strip(it[k+1]),it.filter((_,j)=>j!==k+1).map(strip),`${t}`)})},
- approve(){const t=tbl('sop',/^SOP-52/)[0];const h=t[0];const names={SA:'Sales Associate',CSH:'Cashier',SS:'Senior Sales',ASM:'ASM',SM:'Store Manager',CM:'Cluster Manager',HQ:'Head office'};
+ approve(){const t=tbl('sop',/^SOP-52/)[0].en;const h=t[0];const names={SA:'Sales Associate',CSH:'Cashier',SS:'Senior Sales',ASM:'ASM',SM:'Store Manager',CM:'Cluster Manager',HQ:'Head office'};
   const rows=t.slice(1).map(r=>{const j=r.findIndex((c,i)=>i>0&&/^A\b/.test(c));return j>0?[r[0],names[h[j]]||h[j]]:null}).filter(Boolean);
   return pick(rows,10).map(r=>mcq(`Who approves: ${r[0]}?`,r[1],Object.values(names),`SOP-52 authority matrix.`))},
  vm(){const rows=tbl('vm',/^3\./)[0].slice(1);const c2=doc('vm').ch.find(c=>/^2\./.test(c.title));const facts=c2?c2.b.filter(x=>x.t==='ul')[0].items.map(strip):[];
