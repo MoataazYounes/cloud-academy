@@ -1114,7 +1114,7 @@ function sellSlow(){if(!SLR){const [a,b]=slRange('30');SLR={k:'30',from:a,to:b}}
 
 /* ---------- More, grouped ---------- */
 const RL=r=>(r||'').split(' ').includes(USER.role);
-const CAN={sell:()=>RL('sa csh ss asm sm cm am hor vm isvm avm hvm plan'),targets:()=>RL('asm sm cm am hor fin plan hr'),feedback:()=>RL('asm sm cm am hor hr'),onboard:()=>RL('sa csh ss asm sm cm am hor vm isvm avm hvm hr'),career:()=>!!CAREER[USER.role],products:()=>RL('sa csh ss asm sm cm am hor vm isvm avm hvm plan fin')};
+const CAN={sell:()=>RL('sa csh ss asm sm cm am hor vm isvm avm hvm plan'),targets:()=>RL('asm sm cm am hor fin avm hvm'),feedback:()=>RL('asm sm cm am hor hr'),onboard:()=>RL('sa csh ss asm sm cm am hor vm isvm avm hvm hr'),career:()=>!!CAREER[USER.role],products:()=>RL('sa csh ss asm sm cm am hor vm isvm avm hvm plan fin')};
 function moreGrouped(){const H=isHead(),K=odooOn(),CK=Object.keys(CHK_ROLES).some(t=>CHK_ROLES[t].includes(USER.role));
  const G=[['Sales and store',[K?['#kpis','kpi','Performance','#24324F']:['#rank','trophy','Rankings','#D9A21B'],canStore()&&['#store','store','Store today','#5B7A99'],CAN.products()&&[CAN.sell()?'#products-slow':'#products','sell','Products','#7a3e5a'],['#find','find','Find a product','#24324F']]],
   ['Daily store work',[ISS_SEE.includes(USER.role)&&['#issues','shield','Inventory issues','#b4442f'],canFloor()&&!ISS_SEE.includes(USER.role)&&['#floor','store','Bring to the floor','#2f7d4f'],CK&&['#checks','check','Checklists & audits','#2f7d4f'],isMgrHr()&&['#attendance','clock','Attendance','#8A6446'],['#files','file','Files & forms','#5F6B3A']]],
