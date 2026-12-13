@@ -1026,7 +1026,7 @@ function homeRank(){if(!['sa','ss'].includes(USER.role))return;rpcCall('rankStaf
 
 
 /* ===================== v21: store command centre, slow/zero selling playbook, UX ===================== */
-const canStore=()=>!!USER&&!!USER.odoo&&(isHead()||['sm','asm'].includes(USER.role));
+const canStore=()=>!!USER&&!!USER.odoo&&((isHead()&&USER.role!=='hr')||['sm','asm'].includes(USER.role));
 const sev={hi:['#b4442f','Now'],md:['#D9A21B','Today'],lo:['#5B7A99','This week']};
 const dot=(ok,warn)=>`<i class="sdot" style="background:${ok?'#2f7d4f':warn?'#D9A21B':'#b4442f'}"></i>`;
 const pp=(p,d)=>{const t=new Date(),a=new Date(t);a.setDate(a.getDate()-(d-1));return{from:ymd(a),to:ymd(t)}};
