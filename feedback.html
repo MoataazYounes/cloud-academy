@@ -14,6 +14,7 @@ label{display:block;font-weight:700;margin:12px 0 6px;font-size:14px}input,texta
 button.go{width:100%;background:#24324F;color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-size:17px;font-weight:800;margin-top:14px;cursor:pointer}button.go:disabled{opacity:.6}
 .small{font-size:12px;color:#777;text-align:center;margin-top:12px}.en{direction:ltr;text-align:left;color:#777;font-size:12px;font-weight:400}.ok{text-align:center;padding:30px 10px}.ok b{font-size:56px;display:block}
 .err{color:#b4442f;text-align:center;font-weight:700}
+.qh{font-weight:800;margin-bottom:6px}.qr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #eef0f3}.qr span{font-weight:600;font-size:14px}.qr small{display:block;color:#888;font-size:11px;font-weight:400}.qs{display:flex;direction:ltr}.qs button{font-size:26px;background:none;border:0;color:#d6d9df;cursor:pointer;padding:0 1px}.qs button.on{color:#D9A21B}
 </style>
 </head>
 <body>
@@ -24,6 +25,9 @@ button.go{width:100%;background:#24324F;color:#fff;border:0;border-radius:14px;p
   <div class="card">
     <div class="stars" id="stars"></div>
     <div class="lbl" id="lbl"></div>
+  </div>
+  <div class="card" id="qc">
+    <div class="qh">قيّم كل حاجة <span class="en">Rate each part (optional)</span></div>
   </div>
   <div class="card">
     <label>مين ساعدك؟ <span class="en">Who helped you? (optional)</span></label>
@@ -43,13 +47,15 @@ button.go{width:100%;background:#24324F;color:#fff;border:0;border-radius:14px;p
   var store=new URLSearchParams(location.search).get('s')||'';
   var L=['','وحشة جداً · Very bad','مش كويسة · Bad','عادية · OK','حلوة · Good','ممتازة · Excellent'],r=0;
   document.getElementById('st').textContent=(store?'CLOUD · '+store+' · ':'')+'How was your visit today?';
+  var Q=[['خدمة الموظفين','Staff service'],['نظافة الفرع','Store cleanliness'],['غرف القياس','Fitting rooms'],['توفر المقاسات','Sizes available'],['سرعة الدفع','Checkout speed']],qv=[0,0,0,0,0],QC=document.getElementById('qc');
+  Q.forEach(function(q,qi){var row=document.createElement('div');row.className='qr';row.innerHTML='<span>'+q[0]+'<small>'+q[1]+'</small></span><div class="qs"></div>';var box=row.querySelector('.qs');for(var j=1;j<=5;j++){var bb=document.createElement('button');bb.type='button';bb.textContent='★';bb.dataset.v=j;bb.setAttribute('aria-label',q[1]+' '+j);box.appendChild(bb)}box.onclick=function(e){var v=+e.target.dataset.v;if(!v)return;qv[qi]=v;[].forEach.call(box.children,function(x){x.classList.toggle('on',+x.dataset.v<=v)})};QC.appendChild(row)});
   var S=document.getElementById('stars');
   for(var i=1;i<=5;i++){var b=document.createElement('button');b.type='button';b.textContent='★';b.dataset.v=i;b.setAttribute('aria-label',i+' stars');S.appendChild(b)}
   S.onclick=function(e){var v=+e.target.dataset.v;if(!v)return;r=v;[].forEach.call(S.children,function(x){x.classList.toggle('on',+x.dataset.v<=r)});document.getElementById('lbl').textContent=L[r];document.getElementById('go').disabled=false};
   document.getElementById('go').onclick=function(){
     if(!store){document.getElementById('err').textContent='Scan the QR in the store again.';return}
     var g=this;g.disabled=true;g.textContent='...';
-    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'feedback',store:store,rating:r,staff:document.getElementById('staff').value,comment:document.getElementById('cm').value,mobile:document.getElementById('mob').value})})
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'feedback',store:store,rating:r,staff:document.getElementById('staff').value,comment:document.getElementById('cm').value,mobile:document.getElementById('mob').value,q:qv})})
     .then(function(x){return x.json()}).then(function(x){
       if(x&&x.ok){document.getElementById('w').innerHTML='<div class="mark">'+document.querySelector('.mark').innerHTML+'</div><div class="ok"><b>🙏</b><h1>شكراً لك!</h1><p class="s">Thank you! We read every message.</p></div>'}
       else{document.getElementById('err').textContent=(x&&x.msg)||'Try again.';g.disabled=false;g.textContent='إرسال · Send'}
