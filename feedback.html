@@ -25,12 +25,13 @@ button.go{width:100%;background:#24324F;color:#fff;border:0;border-radius:14px;p
   <div class="card">
     <div class="stars" id="stars"></div>
     <div class="lbl" id="lbl"></div>
+    <p class="small" id="hint">اختار عدد النجوم علشان تقدر تبعت · Tap the stars to choose a rating</p>
   </div>
   <div class="card" id="qc">
     <div class="qh">قيّم كل حاجة <span class="en">Rate each part (optional)</span></div>
   </div>
   <div class="card">
-    <label>مين ساعدك؟ <span class="en">Who helped you? (optional)</span></label>
+    <label>اسم الشخص اللي ساعدك <span class="en">Name of the person who helped you (optional)</span></label>
     <input id="staff" maxlength="60" autocomplete="off">
     <label>قولنا أكتر <span class="en">Tell us more (optional)</span></label>
     <textarea id="cm" rows="3" maxlength="800"></textarea>
@@ -44,22 +45,26 @@ button.go{width:100%;background:#24324F;color:#fff;border:0;border-radius:14px;p
 <script>
 (function(){
   var API='https:\/\/script.google.com/macros/s/AKfycbw_X4ieCbWq1-m3l0hgvzZqLHwu57-REfBQRkrqk4Cntj14dvU7m24fhor7VoXuROo/exec';
-  var store=new URLSearchParams(location.search).get('s')||'';
+  var STORES=['District 5','Mall of Egypt','Mall of Arabia','City Stars','Park Mall','Mall of Tanta','Green Plaza','North Coast'];
+  var raw=(new URLSearchParams(location.search).get('s')||'').trim(),store='';STORES.forEach(function(x){if(x.toLowerCase()===raw.toLowerCase())store=x});
+  var ER=function(ar,en){document.getElementById('err').textContent=ar+' · '+en};
   var L=['','وحشة جداً · Very bad','مش كويسة · Bad','عادية · OK','حلوة · Good','ممتازة · Excellent'],r=0;
   document.getElementById('st').textContent=(store?'CLOUD · '+store+' · ':'')+'How was your visit today?';
   var Q=[['خدمة الموظفين','Staff service'],['نظافة الفرع','Store cleanliness'],['غرف القياس','Fitting rooms'],['توفر المقاسات','Sizes available'],['سرعة الدفع','Checkout speed']],qv=[0,0,0,0,0],QC=document.getElementById('qc');
   Q.forEach(function(q,qi){var row=document.createElement('div');row.className='qr';row.innerHTML='<span>'+q[0]+'<small>'+q[1]+'</small></span><div class="qs"></div>';var box=row.querySelector('.qs');for(var j=1;j<=5;j++){var bb=document.createElement('button');bb.type='button';bb.textContent='★';bb.dataset.v=j;bb.setAttribute('aria-label',q[1]+' '+j);box.appendChild(bb)}box.onclick=function(e){var v=+e.target.dataset.v;if(!v)return;qv[qi]=v;[].forEach.call(box.children,function(x){x.classList.toggle('on',+x.dataset.v<=v)})};QC.appendChild(row)});
+  if(!store){document.getElementById('go').style.display='none';ER('امسح كود الـ QR اللي في الفرع تاني','Please scan the QR code in the store again')}
   var S=document.getElementById('stars');
   for(var i=1;i<=5;i++){var b=document.createElement('button');b.type='button';b.textContent='★';b.dataset.v=i;b.setAttribute('aria-label',i+' stars');S.appendChild(b)}
-  S.onclick=function(e){var v=+e.target.dataset.v;if(!v)return;r=v;[].forEach.call(S.children,function(x){x.classList.toggle('on',+x.dataset.v<=r)});document.getElementById('lbl').textContent=L[r];document.getElementById('go').disabled=false};
+  S.onclick=function(e){var v=+e.target.dataset.v;if(!v)return;r=v;[].forEach.call(S.children,function(x){x.classList.toggle('on',+x.dataset.v<=r)});document.getElementById('lbl').textContent=L[r];document.getElementById('go').disabled=false;document.getElementById('hint').style.display='none'};
   document.getElementById('go').onclick=function(){
-    if(!store){document.getElementById('err').textContent='Scan the QR in the store again.';return}
+    if(!store){ER('امسح كود الـ QR اللي في الفرع تاني','Please scan the QR code in the store again');return}
+    var mb=document.getElementById('mob').value.replace(/[\s-]/g,'');if(mb&&!/^(\+?20)?0?1[0125]\d{8}$/.test(mb)){ER('رقم الموبايل مش صحيح (مثال 01012345678)','Mobile number looks wrong (e.g. 01012345678)');return}
     var g=this;g.disabled=true;g.textContent='...';
     fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'feedback',store:store,rating:r,staff:document.getElementById('staff').value,comment:document.getElementById('cm').value,mobile:document.getElementById('mob').value,q:qv,dev:(function(){try{var d=localStorage.getItem('ca-fbdev');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ca-fbdev',d)}return d}catch(e){return ''}})()})})
     .then(function(x){return x.json()}).then(function(x){
       if(x&&x.ok){document.getElementById('w').innerHTML='<div class="mark">'+document.querySelector('.mark').innerHTML+'</div><div class="ok"><b>🙏</b><h1>شكراً لك!</h1><p class="s">Thank you! We read every message.</p></div>'}
-      else{document.getElementById('err').textContent=(x&&x.msg)||'Try again.';g.disabled=false;g.textContent='إرسال · Send'}
-    }).catch(function(){document.getElementById('err').textContent='No connection. Try again.';g.disabled=false;g.textContent='إرسال · Send'})
+      else{ER('حصلت مشكلة، حاول تاني',(x&&x.msg)||'Try again.');g.disabled=false;g.textContent='إرسال · Send'}
+    }).catch(function(){ER('مفيش إنترنت، حاول تاني','No connection. Try again.');g.disabled=false;g.textContent='إرسال · Send'})
   };
 })();
 </script>
