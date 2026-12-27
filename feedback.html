@@ -55,7 +55,7 @@ button.go{width:100%;background:#24324F;color:#fff;border:0;border-radius:14px;p
   document.getElementById('go').onclick=function(){
     if(!store){document.getElementById('err').textContent='Scan the QR in the store again.';return}
     var g=this;g.disabled=true;g.textContent='...';
-    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'feedback',store:store,rating:r,staff:document.getElementById('staff').value,comment:document.getElementById('cm').value,mobile:document.getElementById('mob').value,q:qv})})
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({fn:'feedback',store:store,rating:r,staff:document.getElementById('staff').value,comment:document.getElementById('cm').value,mobile:document.getElementById('mob').value,q:qv,dev:(function(){try{var d=localStorage.getItem('ca-fbdev');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('ca-fbdev',d)}return d}catch(e){return ''}})()})})
     .then(function(x){return x.json()}).then(function(x){
       if(x&&x.ok){document.getElementById('w').innerHTML='<div class="mark">'+document.querySelector('.mark').innerHTML+'</div><div class="ok"><b>🙏</b><h1>شكراً لك!</h1><p class="s">Thank you! We read every message.</p></div>'}
       else{document.getElementById('err').textContent=(x&&x.msg)||'Try again.';g.disabled=false;g.textContent='إرسال · Send'}
